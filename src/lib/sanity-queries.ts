@@ -28,6 +28,7 @@ export const productQuery = `*[_type == "product" && slug.current == $slug][0] {
   imageUrl,
   featured,
   overview,
+  description,
   specifications,
   applications,
   quickFacts,
