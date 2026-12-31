@@ -19,7 +19,7 @@ export function ContactCTA({ content }: { content: HomePageContent }) {
   const settings = useSiteSettings();
 
   return (
-    <section className="py-20 bg-[#FAFAFA]">
+    <section className="py-12 lg:py-20 bg-background">
       <div className="max-w-[1400px] mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-12 lg:gap-16">
           {/* Left — heading + offices */}
@@ -39,7 +39,7 @@ export function ContactCTA({ content }: { content: HomePageContent }) {
             </motion.div>
 
             <motion.div
-              className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 mt-12"
+              className="mt-8 grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:mt-12 lg:gap-y-10 min-[87.5rem]:grid-cols-4"
               initial={{ opacity: 0, y: 60 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
@@ -71,7 +71,7 @@ export function ContactCTA({ content }: { content: HomePageContent }) {
 
           {/* Right — Business Inquiry card */}
           <motion.div
-            className="rounded-2xl bg-white p-8 h-fit lg:sticky lg:top-[100px]"
+            className="rounded-2xl bg-white p-6 lg:p-8 h-fit lg:sticky lg:top-[100px]"
             initial={{ opacity: 0, x: 60 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
