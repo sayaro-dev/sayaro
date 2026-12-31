@@ -1,22 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useSiteSettings } from "@/components/SiteSettingsProvider";
+import { contactCards } from "@/lib/contact-cards";
+import type { HomePageContent } from "@/types/sanity";
 import { PillButton } from "@/components/sites/resido/PillButton";
-
-const offices = [
-  { phone: "+91 9952204307", tel: "+919952204307", country: "Head Office", address: "Bavani Amman Kovil, No:4,\n1st Street, Manimedu, Thandalam,\nChennai-600122" },
-  { phone: "+91 9952204307", tel: "+919952204307", country: "Phone", address: "Mon – Sat\n9:00 AM – 6:00 PM IST" },
-  { phone: "+91 9952204307", tel: "+919952204307", country: "Email", address: "thermalscientific2021\n@gmail.com" },
-  { phone: "+91 9952204307", tel: "+919952204307", country: "Online", address: "indiamart.com/\nthermalscientificinstruments" },
-];
-
-function PhoneIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
-      <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
-    </svg>
-  );
-}
 
 function MailIcon() {
   return (
@@ -27,7 +15,9 @@ function MailIcon() {
   );
 }
 
-export function ContactCTA() {
+export function ContactCTA({ content }: { content: HomePageContent }) {
+  const settings = useSiteSettings();
+
   return (
     <section className="py-20 bg-[#FAFAFA]">
       <div className="max-w-[1400px] mx-auto px-6">
@@ -40,12 +30,11 @@ export function ContactCTA() {
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] as const }}
             >
-              <h3 className="font-heading text-[32px] lg:text-[40px] font-medium tracking-tight">
-                <span className="text-[#13171B]">Need Laboratory Equipment?</span>{" "}
-                <span className="text-neutral-400">Let&apos;s Talk</span>
+              <h3 className="font-heading text-[32px] leading-tight lg:text-[40px] font-medium tracking-tight">
+                {content.contactTitle}
               </h3>
               <p className="text-neutral-500 mt-3">
-                Share your requirements and we&apos;ll follow up.
+                {content.contactText}
               </p>
             </motion.div>
 
@@ -56,22 +45,25 @@ export function ContactCTA() {
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] as const }}
             >
-              {offices.map((office) => (
-                <div key={office.country}>
-                  <a
-                    href={`tel:${office.tel}`}
-                    className="inline-flex items-center gap-2 font-heading text-[16px] font-medium tracking-tight hover:opacity-70 transition-opacity"
-                  >
-                    <PhoneIcon />
-                    {office.phone}
-                  </a>
-                  <div className="h-px bg-neutral-200 my-5" />
+              {contactCards(settings).map((card) => (
+                <div key={card.title}>
                   <h4 className="font-heading text-[20px] font-medium">
-                    {office.country}
+                    {card.title}
                   </h4>
-                  <p className="text-sm text-neutral-500 mt-2 leading-relaxed whitespace-pre-line">
-                    {office.address}
-                  </p>
+                  <div className="my-3 h-px bg-neutral-200 lg:my-5" />
+                  {card.link && (
+                    <a
+                      href={card.link.href}
+                      className="inline-block py-1 font-heading text-[15px] font-medium tracking-tight transition-opacity [overflow-wrap:anywhere] hover:opacity-70"
+                    >
+                      {card.link.text}
+                    </a>
+                  )}
+                  {card.text && (
+                    <p className="whitespace-pre-line text-sm leading-relaxed text-neutral-500">
+                      {card.text}
+                    </p>
+                  )}
                 </div>
               ))}
             </motion.div>
@@ -93,21 +85,11 @@ export function ContactCTA() {
               <div>
                 <span className="text-sm text-neutral-400 block mb-1">Email</span>
                 <a
-                  href="mailto:thermalscientific2021@gmail.com"
+                  href={`mailto:${settings.email}`}
                   className="inline-flex items-center gap-2 font-heading text-sm hover:opacity-70 transition-opacity"
                 >
                   <MailIcon />
-                  thermalscientific2021@gmail.com
-                </a>
-              </div>
-              <div>
-                <span className="text-sm text-neutral-400 block mb-1">Support</span>
-                <a
-                  href="mailto:thermalscientific2021@gmail.com"
-                  className="inline-flex items-center gap-2 font-heading text-sm hover:opacity-70 transition-opacity"
-                >
-                  <MailIcon />
-                  thermalscientific2021@gmail.com
+                  {settings.email}
                 </a>
               </div>
             </div>
