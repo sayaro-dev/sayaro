@@ -3,12 +3,12 @@ import { imageField } from './fields'
 
 export const industry = defineType({
   name: 'industry',
-  title: 'Industry',
+  title: 'Product Category',
   type: 'document',
   fields: [
     defineField({
       name: 'sector',
-      title: 'Industry Sector',
+      title: 'Category Name',
       type: 'string',
       validation: (Rule) => Rule.required(),
     }),
