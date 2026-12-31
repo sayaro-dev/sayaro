@@ -12,11 +12,9 @@ const navLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
-const socialLinks = [
-  { label: "IM", href: "https://www.indiamart.com/thermalscientificinstruments" },
-];
-
 export function Footer() {
+  const { socialLinks } = useSiteSettings();
+
   return (
     <footer className="mx-auto max-w-[1400px] px-6 py-10">
       <motion.div
@@ -46,23 +44,25 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="flex flex-col gap-3">
-            <span className="text-sm text-neutral-400">Socials</span>
-            <ul className="flex gap-3">
-              {socialLinks.map((social) => (
-                <li key={social.href}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-heading text-[15px] tracking-tight hover:opacity-70 transition-opacity"
-                  >
-                    {social.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {socialLinks.length > 0 && (
+            <div className="flex flex-col gap-1">
+              <span className="text-sm text-neutral-400">Socials</span>
+              <ul className="flex flex-wrap gap-x-5">
+                {socialLinks.map((social) => (
+                  <li key={social.url}>
+                    <a
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block py-2 font-heading text-[15px] tracking-tight hover:opacity-70 transition-opacity"
+                    >
+                      {social.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </motion.div>
 
