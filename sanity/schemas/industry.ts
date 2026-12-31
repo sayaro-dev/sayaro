@@ -1,5 +1,5 @@
 import { defineType, defineField } from 'sanity'
-import { R2ImageInput } from '../components/R2ImageInput'
+import { imageField } from './fields'
 
 export const industry = defineType({
   name: 'industry',
@@ -27,14 +27,9 @@ export const industry = defineType({
       title: 'Description',
       type: 'text',
       rows: 4,
-      description: 'Brief description of this industry sector',
+      description: 'One sentence about this category',
     }),
-    defineField({
-      name: 'imageUrl',
-      title: 'Industry Image',
-      type: 'url',
-      components: { input: R2ImageInput },
-    }),
+    imageField('imageUrl', 'Category Image', { width: 900, height: 1200, fit: 'cover', folder: 'industries', hint: 'Shown as a tall card.' }),
   ],
   preview: {
     select: {
