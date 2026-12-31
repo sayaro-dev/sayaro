@@ -72,6 +72,10 @@
   html {
     scroll-behavior: smooth;
   }
+  /* Sections slide in from the side; without this they widen the page on phones */
+  body > main {
+    overflow-x: clip;
+  }
   html.lenis,
   html.lenis body {
     height: auto;
