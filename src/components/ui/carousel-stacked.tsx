@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { CmsImage } from "@/components/CmsImage";
 import {
   motion,
   useMotionValue,
@@ -179,9 +179,11 @@ function IndustryCard({ industry, index, total, progress, config, isDragging }: 
     offset,
     (o) => 1 - Math.abs(o) * config.scaleReduction,
   );
+  // With many cards, the far ones would shrink past zero and flip over, so they fade out first
+  const reach = Math.min(total / 2, 5);
   const opacity = useTransform(
     offset,
-    [-total / 2, -total / 2 + 0.5, 0, total / 2 - 0.5, total / 2],
+    [-reach, -reach + 0.5, 0, reach - 0.5, reach],
     [0, 1, 1, 1, 0],
   );
   const zIndex = useTransform(offset, (o) =>
@@ -207,7 +209,7 @@ function IndustryCard({ industry, index, total, progress, config, isDragging }: 
         onClick={(e) => { if (isDragging.current) e.preventDefault(); }}
       >
         {imageUrl ? (
-          <Image
+          <CmsImage
             src={imageUrl}
             alt={industry.sector}
             fill
