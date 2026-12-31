@@ -1,9 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
+import { CmsImage } from "@/components/CmsImage";
 import { motion } from "framer-motion";
-import { SectionLabel } from "./SectionLabel";
 import { PillButton } from "./PillButton";
 import { AvatarStack } from "./AvatarStack";
 function Stars({ count, color = "text-orange-400" }: { count: number; color?: string }) {
@@ -159,7 +158,7 @@ export function Testimonials({ testimonials, rating, ratingText }: TestimonialsP
 
                 <div className="mt-8 flex items-center gap-3">
                   {review.imageUrl ? (
-                    <Image
+                    <CmsImage
                       src={review.imageUrl}
                       alt={review.name}
                       width={44}
