@@ -54,8 +54,8 @@ export function LetsBuildTogether() {
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] as const }}
             >
-              <h2 className="font-heading text-[36px] lg:text-[48px] font-medium tracking-tight leading-tight text-white">
-                Let&apos;s Find the Right Equipment.
+              <h2 className="font-heading text-[32px] lg:text-[48px] font-medium tracking-tight leading-tight text-white">
+                {settings.enquiryTitle}
               </h2>
 
               <div className="mt-6 flex flex-wrap gap-6">
@@ -73,11 +73,11 @@ export function LetsBuildTogether() {
                 </div>
               </div>
 
-              <div className="mt-auto pt-10">
-                <div className="rounded-2xl bg-white p-6 max-w-[320px]">
-                  <div className="size-12 rounded-full bg-neutral-200" />
+              <div className="mt-auto pt-8 lg:pt-10">
+                <div className="rounded-2xl bg-white p-6 sm:max-w-[320px]">
+                  <PersonPhoto className="size-12" />
                   <p className="mt-3 font-heading text-sm font-medium">
-                    Hi, I&apos;m Yagesh, Director of Sayaro.
+                    <PersonGreeting />
                   </p>
                   <p className="text-sm text-neutral-500">Reach out anytime.</p>
                   <div className="mt-4">
