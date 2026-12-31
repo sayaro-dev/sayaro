@@ -1,4 +1,7 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { CmsImage } from "@/components/CmsImage";
+import { LoopList } from "@/components/sites/resido/LoopList";
 import { PillButton } from "@/components/sites/resido/PillButton";
 import type { HomePageContent } from "@/types/sanity";
 
@@ -16,7 +19,7 @@ export function Hero({ content }: { content: HomePageContent }) {
               {content.heroText}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <PillButton href="/works">Explore products</PillButton>
+              <PillButton href="/products">Explore products</PillButton>
               <PillButton
                 href="/contact"
                 variant="secondary"
@@ -29,45 +32,51 @@ export function Hero({ content }: { content: HomePageContent }) {
         </div>
 
         {/* The hard gradient stop is the floor line the equipment stands on */}
-        <ul
-          aria-label="Product families"
-          tabIndex={0}
-          className="scrollbar-hide mt-8 flex items-end gap-10 overflow-x-auto rounded-[24px] bg-[linear-gradient(to_top,var(--color-neutral-300)_128px,var(--color-neutral-200)_128px)] px-6 pb-6 pt-8 lg:mt-8 lg:justify-between lg:gap-6 lg:px-12"
+        <LoopList
+          aria-label="Product categories"
+          className="scrollbar-hide mt-8 flex items-end gap-10 overflow-x-auto rounded-[24px] bg-[linear-gradient(to_top,var(--color-neutral-300)_128px,var(--color-neutral-200)_128px)] px-6 pb-5 pt-8 lg:mt-8 lg:justify-between lg:gap-6 lg:px-12"
         >
-          {content.heroProducts.map((item, i) => (
-            <li
-              key={item.name}
-              className="flex shrink-0 flex-col items-center"
-            >
-              <div
-                className="relative motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-right-8 motion-safe:duration-700 motion-safe:fill-mode-both"
-                style={{ animationDelay: `${i * 90}ms` }}
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-1 bottom-0 h-3 rounded-full bg-foreground/25 blur-md"
-                />
-                <CmsImage
-                  src={item.imageUrl}
-                  alt=""
-                  width={480}
-                  height={480}
-                  loading="eager"
-                  style={{ height: item.height ?? 260 }}
-                  className="relative w-auto max-w-none"
-                />
-              </div>
-              <div className="mt-6 whitespace-nowrap text-center">
-                <p className="font-heading text-base font-medium tracking-tight">
-                  {item.name}
-                </p>
-                <p className="mt-0.5 text-sm text-neutral-600">
-                  {item.examples}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
+          {[...content.heroProducts, ...content.heroProducts].map((item, i, { length }) => {
+            const copy = i >= length / 2;
+            return (
+              <li key={i} aria-hidden={copy || undefined} className={copy ? "shrink-0 lg:hidden" : "shrink-0"}>
+                <Link
+                  tabIndex={copy ? -1 : undefined}
+                  href={item.category ? `/products/category/${item.category}` : "/products"}
+                  className="group flex flex-col items-center rounded-2xl"
+                >
+                  <div
+                    className="relative motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-right-8 motion-safe:duration-700 motion-safe:fill-mode-both"
+                    style={{ animationDelay: `${(i % (length / 2)) * 90}ms` }}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-1 bottom-0 h-3 rounded-full bg-foreground/25 blur-md"
+                    />
+                    <CmsImage
+                      src={item.imageUrl}
+                      alt=""
+                      width={480}
+                      height={480}
+                      loading={copy ? "lazy" : "eager"}
+                      style={{ height: item.height ?? 260 }}
+                      className="relative w-auto max-w-none transition-transform duration-300 ease-out group-hover:-translate-y-2 motion-reduce:transition-none"
+                    />
+                  </div>
+                  <div className="mt-6 whitespace-nowrap text-center">
+                    <p className="inline-flex items-center gap-1.5 font-heading text-base font-medium tracking-tight group-hover:underline">
+                      {item.name}
+                      <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" />
+                    </p>
+                    <p className="mt-0.5 text-sm text-neutral-600">
+                      {item.examples}
+                    </p>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
+        </LoopList>
       </div>
     </section>
   );
