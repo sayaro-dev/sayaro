@@ -22,7 +22,7 @@ function Stars() {
   return (
     <div className="flex gap-0.5">
       {Array.from({ length: 5 }).map((_, i) => (
-        <svg key={i} width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="text-orange-400">
+        <svg key={i} width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="text-brass">
           <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
         </svg>
       ))}
@@ -39,7 +39,7 @@ export function Services({ services, quote }: ServicesProps) {
   }
 
   return (
-    <section id="products" className="py-20 scroll-mt-28">
+    <section id="products" className="py-12 lg:py-20 scroll-mt-28">
       <div className="mx-auto max-w-[1400px] px-6">
         <motion.div
           initial={{ opacity: 0, y: 60 }}
@@ -48,14 +48,14 @@ export function Services({ services, quote }: ServicesProps) {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] as const }}
         >
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <h2 className="font-heading text-[40px] font-medium tracking-[-0.04em] lg:text-[60px]">
+            <h2 className="font-heading text-[36px] font-medium leading-[1.1] tracking-[-0.04em] lg:text-[60px]">
               What We Offer
             </h2>
-            <PillButton href="/contact">Request a Quote</PillButton>
+            <PillButton href="/contact" className="self-start lg:self-auto">Request a Quote</PillButton>
           </div>
         </motion.div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-[420px_1fr]">
+        <div className="mt-8 lg:mt-12 grid gap-6 lg:grid-cols-[420px_1fr]">
           {/* Left sidebar */}
           <div className="flex flex-col gap-6 lg:self-start">
             <motion.div
@@ -64,7 +64,7 @@ export function Services({ services, quote }: ServicesProps) {
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] as const }}
             >
-              <div className="rounded-2xl bg-white p-8">
+              <div className="rounded-2xl bg-white p-6 lg:p-8">
                 <div className="flex gap-8">
                   <div>
                     <h3 className="font-heading text-[56px] font-medium tracking-tight">{services.length}</h3>
