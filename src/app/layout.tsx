@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Inter, Fragment_Mono } from "next/font/google";
+import { R2_URL } from "@/lib/r2-image";
+import { LogoIntro } from "@/components/LogoIntro";
+import { SiteSettingsProvider } from "@/components/SiteSettingsProvider";
+import { getSiteSettings } from "@/lib/site-content";
 import "./globals.css";
+
+export const revalidate = 60;
 
 const switzer = localFont({
   src: [
@@ -49,7 +55,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
@@ -57,9 +63,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning // LogoIntro sets data-intro before React loads
       className={`${switzer.variable} ${inter.variable} ${fragmentMono.variable} antialiased`}
     >
-      <body>{children}</body>
+      <body>
+        <LogoIntro />
+        <SiteSettingsProvider value={await getSiteSettings()}>
+          {children}
+        </SiteSettingsProvider>
+      </body>
     </html>
   );
 }
