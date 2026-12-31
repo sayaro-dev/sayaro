@@ -129,3 +129,52 @@ export const servicesQuery = `*[_type == "service"] | order(order asc) {
   description,
   order
 }`
+
+
+// ============================================
+// SINGLE DOCUMENTS
+// ============================================
+
+export const siteSettingsQuery = `*[_id == "siteSettings"][0] {
+  email,
+  phone,
+  address,
+  hours,
+  "socialLinks": coalesce(socialLinks[]{label, url}, []),
+  personName,
+  personRole,
+  personImageUrl,
+  enquiryTitle
+}`
+
+export const homePageQuery = `*[_id == "homePage"][0] {
+  heroTitle,
+  heroText,
+  "heroProducts": coalesce(heroProducts[defined(imageUrl)]{name, examples, imageUrl, height}, []),
+  quote,
+  "stats": coalesce(stats[]{value, suffix, label}, []),
+  statement,
+  statementText,
+  servicesQuote,
+  whyIntro,
+  "whyCards": coalesce(whyCards[]{title, text}, []),
+  "whyImageCards": coalesce(whyImageCards[]{title, text, imageUrl}, []),
+  rating,
+  ratingText,
+  contactTitle,
+  contactText
+}`
+
+export const aboutPageQuery = `*[_id == "aboutPage"][0] {
+  title,
+  introHeading,
+  introText,
+  introImageUrl,
+  "cards": coalesce(cards[]{title, text}, []),
+  rangeText,
+  rangeImageUrl,
+  approachHeading,
+  approachText,
+  approachImageUrl,
+  closingText
+}`
