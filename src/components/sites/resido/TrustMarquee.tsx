@@ -1,22 +1,13 @@
 "use client";
 
-import { motion } from "framer-motion";
+import * as m from "framer-motion/m";
 
-const brands = [
-  "Sterilization",
-  "Incubation",
-  "Thermal Processing",
-  "Laboratory Safety",
-  "Thermal Baths",
-];
-
-export function TrustMarquee() {
+export function TrustMarquee({ names }: { names: string[] }) {
   return (
     <section className="bg-white py-6 mt-6 border-y border-divider">
       <div className="mx-auto max-w-[1400px] px-6">
-        {/* Top row */}
         {/* Logo marquee */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 60 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
@@ -26,10 +17,10 @@ export function TrustMarquee() {
             <div className="flex animate-marquee">
               {[0, 1].map((set) => (
                 <div key={set} className="flex shrink-0 gap-12 pr-12">
-                  {brands.map((name) => (
+                  {names.map((name) => (
                     <span
                       key={name}
-                      className="font-heading font-medium text-xl text-[#13171B] whitespace-nowrap"
+                      className="font-heading font-medium text-xl text-foreground whitespace-nowrap"
                     >
                       {name}
                     </span>
@@ -38,7 +29,7 @@ export function TrustMarquee() {
               ))}
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

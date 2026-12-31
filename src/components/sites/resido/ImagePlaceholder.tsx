@@ -26,7 +26,7 @@ export function ImagePlaceholder({
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "repeating-linear-gradient(-45deg, transparent, transparent 12px, oklch(0.92 0 0) 12px, oklch(0.92 0 0) 13px)",
+            "repeating-linear-gradient(-45deg, transparent, transparent 12px, var(--color-neutral-200) 12px, var(--color-neutral-200) 13px)",
         }}
       />
 
@@ -41,7 +41,7 @@ export function ImagePlaceholder({
           height={isCompact ? 20 : 28}
           viewBox="0 0 24 24"
           fill="none"
-          stroke="#2F6BFF"
+          stroke="#B98A4B"
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"

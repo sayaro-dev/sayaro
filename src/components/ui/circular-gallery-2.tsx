@@ -34,11 +34,11 @@ interface CircularGalleryProps
 /* --------------------------------
 * OGL Helper Utilities
 ----------------------------------- */
-function debounce(func: (...args: any[]) => void, wait: number) {
+function debounce(func: () => void, wait: number) {
   let timeout: NodeJS.Timeout;
-  return function (this: any, ...args: any[]) {
+  return () => {
     clearTimeout(timeout);
-    timeout = setTimeout(() => func.apply(this, args), wait);
+    timeout = setTimeout(func, wait);
   };
 }
 
@@ -47,10 +47,12 @@ function lerp(p1: number, p2: number, t: number) {
 }
 
 function autoBind(instance: object) {
+  const target = instance as Record<string, unknown>;
   const proto = Object.getPrototypeOf(instance);
   Object.getOwnPropertyNames(proto).forEach((key) => {
-    if (key !== "constructor" && typeof (instance as any)[key] === "function") {
-      (instance as any)[key] = (instance as any)[key].bind(instance);
+    const value = target[key];
+    if (key !== "constructor" && typeof value === "function") {
+      target[key] = value.bind(instance);
     }
   });
 }
@@ -394,10 +396,8 @@ class Media {
     if (screen) this.screen = screen;
     if (viewport) {
       this.viewport = viewport;
-      if ((this.plane.program.uniforms as any).uViewportSizes) {
-        (
-          this.plane.program.uniforms as any
-        ).uViewportSizes.value = [this.viewport.width, this.viewport.height];
+      if (this.plane.program.uniforms.uViewportSizes) {
+        this.plane.program.uniforms.uViewportSizes.value = [this.viewport.width, this.viewport.height];
       }
     }
     this.scale = this.screen.height / 1500;
@@ -558,8 +558,8 @@ class App {
   }
 
   onWheel(e: Event) {
-    const we = e as WheelEvent;
-    const delta = we.deltaY || (we as any).wheelDelta || (we as any).detail;
+    const we = e as WheelEvent & { wheelDelta?: number };
+    const delta = we.deltaY || we.wheelDelta || we.detail;
     this.scroll.target += (delta > 0 ? this.scrollSpeed : -this.scrollSpeed) * 0.2;
     this.onCheckDebounce();
   }

@@ -1,3 +1,5 @@
+import { R2_URL } from "@/lib/r2-image";
+
 export type Project = {
   slug: string;
   title: string;
@@ -17,10 +19,10 @@ export type Project = {
 };
 
 const images = {
-  a: "/sites/resido/images/project-stonehaven.png",
-  b: "/sites/resido/images/project-rivermark.png",
-  c: "/sites/resido/images/project-atlas.png",
-  d: "/sites/resido/images/project-willow.png",
+  a: `${R2_URL}/site/project-stonehaven-1798735626118_512.webp`,
+  b: `${R2_URL}/site/project-rivermark-1798735626118_512.webp`,
+  c: `${R2_URL}/site/project-atlas-1798735626118_512.webp`,
+  d: `${R2_URL}/site/project-willow-1798735626118_512.webp`,
 };
 
 export const projects: Project[] = [

@@ -1,11 +1,12 @@
-import Image from "next/image";
+import { CmsImage } from "@/components/CmsImage";
+import { R2_URL } from "@/lib/r2-image";
 import { cn } from "@/lib/utils";
 
 const avatars = [
-  { src: "/sites/resido/images/avatar-4.jpg", alt: "Team member" },
-  { src: "/sites/resido/images/avatar-5.jpg", alt: "Team member" },
-  { src: "/sites/resido/images/avatar-6.jpg", alt: "Team member" },
-  { src: "/sites/resido/images/avatar-7.jpg", alt: "Team member" },
+  { src: `${R2_URL}/people/avatar-4-1798735626118_512.webp`, alt: "Team member" },
+  { src: `${R2_URL}/people/avatar-5-1798735626118_512.webp`, alt: "Team member" },
+  { src: `${R2_URL}/people/avatar-6-1798735626118_640.webp`, alt: "Team member" },
+  { src: `${R2_URL}/people/avatar-7-1798735626118_512.webp`, alt: "Team member" },
 ];
 
 export function AvatarStack({
@@ -18,7 +19,7 @@ export function AvatarStack({
   return (
     <div className={cn("flex -space-x-2", className)}>
       {avatars.map((avatar, i) => (
-        <Image
+        <CmsImage
           key={i}
           src={avatar.src}
           alt={avatar.alt}

@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import * as m from "framer-motion/m";
+import { useSiteSettings } from "@/components/SiteSettingsProvider";
+import { PersonGreeting, PersonPhoto } from "./ContactPerson";
+import { EnquiryForm } from "./EnquiryForm";
 import { PillButton } from "./PillButton";
 
 function CheckIcon() {
@@ -15,7 +17,7 @@ function CheckIcon() {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="shrink-0 mt-0.5 text-white/70"
+      className="shrink-0 mt-0.5 text-brass-light"
     >
       <path d="M9 12l2 2 4-4" />
       <circle cx="12" cy="12" r="10" />
@@ -24,32 +26,27 @@ function CheckIcon() {
 }
 
 export function LetsBuildTogether() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [details, setDetails] = useState("");
-
-  const inputClasses =
-    "w-full border border-neutral-200 bg-neutral-50 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F6BFF]/20";
+  const settings = useSiteSettings();
 
   return (
-    <section className="py-20 max-w-[1400px] mx-auto px-6">
+    <section className="py-12 lg:py-20 max-w-[1400px] mx-auto px-6">
       <div className="relative">
-        {/* Blue background card */}
-        <div className="rounded-[24px] bg-[#2F6BFF] px-8 py-12 lg:px-12 lg:py-16 lg:min-h-[520px]">
+        {/* Petrol background card */}
+        <div className="rounded-[24px] bg-primary px-5 py-8 sm:px-8 sm:py-12 lg:px-12 lg:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
             {/* Left — heading + bullets + contact card */}
-            <motion.div
+            <m.div
               className="flex flex-col"
               initial={{ opacity: 0, x: -60 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] as const }}
             >
-              <h2 className="font-heading text-[36px] lg:text-[48px] font-medium tracking-tight leading-tight text-white">
-                Let&apos;s Find the Right Equipment.
+              <h2 className="font-heading text-[32px] lg:text-[48px] font-medium tracking-tight leading-tight text-white">
+                {settings.enquiryTitle}
               </h2>
 
-              <div className="mt-6 flex flex-wrap gap-6">
+              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
                 <div className="flex items-center gap-2">
                   <CheckIcon />
                   <span className="text-sm text-white/80">
@@ -64,11 +61,11 @@ export function LetsBuildTogether() {
                 </div>
               </div>
 
-              <div className="mt-auto pt-10">
-                <div className="rounded-2xl bg-white p-6 max-w-[320px]">
-                  <div className="size-12 rounded-full bg-neutral-200" />
+              <div className="mt-auto pt-8 lg:pt-10">
+                <div className="rounded-2xl bg-white p-6 sm:max-w-[320px]">
+                  <PersonPhoto className="size-12" />
                   <p className="mt-3 font-heading text-sm font-medium">
-                    Hi, I&apos;m Yagesh, Director of Sayaro.
+                    <PersonGreeting />
                   </p>
                   <p className="text-sm text-neutral-500">Reach out anytime.</p>
                   <div className="mt-4">
@@ -79,94 +76,19 @@ export function LetsBuildTogether() {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
 
-            {/* Right — spacer on mobile, form card overlaps on desktop */}
-            <div className="lg:hidden">
-              {/* Form for mobile — inside the blue card */}
-              <div className="rounded-2xl bg-white p-6">
-                <h3 className="font-heading text-xl font-medium tracking-tight">
-                  Have an equipment requirement?
-                </h3>
-                <p className="text-sm text-neutral-500 mt-1 mb-5">
-                  We&apos;ll review and get back to you.
-                </p>
-                <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
-                  <div>
-                    <label className="text-sm font-medium mb-1.5 block">Your Name</label>
-                    <input type="text" placeholder="Your full name" value={name} onChange={(e) => setName(e.target.value)} className={inputClasses} />
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium mb-1.5 block">Email</label>
-                    <input type="email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} className={inputClasses} />
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium mb-1.5 block">Equipment Requirement</label>
-                    <textarea placeholder="Tell us what you need..." value={details} onChange={(e) => setDetails(e.target.value)} rows={4} className={inputClasses} />
-                  </div>
-                  <PillButton type="submit" variant="primary" className="w-full">Send Enquiry</PillButton>
-                </form>
-              </div>
+            <div className="rounded-2xl bg-white p-6 lg:w-full lg:max-w-[480px] lg:justify-self-end lg:p-8">
+              <h3 className="font-heading text-xl font-medium tracking-tight lg:text-2xl">
+                Have an equipment requirement?
+              </h3>
+              <p className="mb-6 mt-1 text-sm text-neutral-500">
+                We&apos;ll review and get back to you.
+              </p>
+              <EnquiryForm />
             </div>
           </div>
         </div>
-
-        {/* Form card — floating on desktop */}
-        <motion.div
-          className="hidden lg:block absolute top-8 right-8 w-[440px]"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] as const }}
-        >
-          <div className="rounded-2xl bg-white p-8 shadow-xl">
-            <h3 className="font-heading text-2xl font-medium tracking-tight">
-              Have an equipment requirement?
-            </h3>
-            <p className="text-neutral-500 mt-1 text-sm">
-              Let&apos;s get started
-            </p>
-            <p className="text-sm text-neutral-400 mt-2 mb-6">
-              We&apos;ll schedule a call to discuss your needs and send a proposal.
-            </p>
-
-            <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
-              <div>
-                <label className="text-sm font-medium mb-1.5 block">Your Name</label>
-                <input
-                  type="text"
-                  placeholder="Your full name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className={inputClasses}
-                />
-              </div>
-              <div>
-                <label className="text-sm font-medium mb-1.5 block">Email</label>
-                <input
-                  type="email"
-                  placeholder="you@company.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className={inputClasses}
-                />
-              </div>
-              <div>
-                <label className="text-sm font-medium mb-1.5 block">Equipment Requirement</label>
-                <textarea
-                  placeholder="Tell us the product, application, capacity, and quantity you need..."
-                  value={details}
-                  onChange={(e) => setDetails(e.target.value)}
-                  rows={4}
-                  className={inputClasses}
-                />
-              </div>
-              <PillButton type="submit" variant="primary" className="w-full">
-                Send Enquiry
-              </PillButton>
-            </form>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

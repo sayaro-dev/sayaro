@@ -1,5 +1,6 @@
 "use client";
 
+import { R2_URL } from "@/lib/r2-image";
 import { motion } from "framer-motion";
 import { SectionLabel } from "./SectionLabel";
 import { ImagePlaceholder } from "./ImagePlaceholder";
@@ -31,7 +32,7 @@ const posts = [
     readTime: "10 min read",
     excerpt:
       "Learn about our approach to taking projects from initial idea to successful completion. Evolving needs of their occupants.",
-    image: "/sites/resido/images/blog-philosophy.png",
+    image: `${R2_URL}/site/blog-philosophy-1798735626118_1600.webp`,
     href: "/blogs/our-design-philosophy",
   },
   {
@@ -39,7 +40,7 @@ const posts = [
     readTime: "6 min read",
     excerpt:
       "Important factors to consider before you begin your next renovation. The durability and longevity of architectural designs stem from a combination of careful planning, strategic selection of materials",
-    image: "/sites/resido/images/blog-renovations.jpg",
+    image: `${R2_URL}/site/blog-renovations-1798735626118_1600.webp`,
     href: "/blogs/smart-home-renovations",
   },
   {
@@ -47,7 +48,7 @@ const posts = [
     readTime: "8 min read",
     excerpt:
       "How to create spaces that stand the test of time with smart design and quality materials. When function guides form, the result remains relevant far longer.",
-    image: "/sites/resido/images/blog-enduring.png",
+    image: `${R2_URL}/site/blog-enduring-1798735626118_1144.webp`,
     href: "/blogs/enduring-home-design",
   },
 ];

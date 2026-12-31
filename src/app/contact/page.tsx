@@ -1,209 +1,78 @@
-"use client";
-
-import { useState } from "react";
+import { Globe, Mail, MapPin, Phone } from "lucide-react";
 import { Header } from "@/components/ui/header-2";
 import { Footer } from "@/components/sites/resido/Footer";
 import { LenisWrapper } from "@/components/sites/resido/LenisWrapper";
-import { PillButton } from "@/components/sites/resido/PillButton";
-import { CEOCard } from "@/components/sites/resido/CEOCard";
+import { EnquiryForm } from "@/components/sites/resido/EnquiryForm";
 import { FAQ } from "@/components/sites/resido/FAQ";
+import { contactCards } from "@/lib/contact-cards";
+import { getSiteSettings } from "@/lib/site-content";
+import { client } from "@/lib/sanity";
+import { faqsQuery, industriesQuery } from "@/lib/sanity-queries";
+import type { Industry } from "@/types/sanity";
 
-const offices = [
-  {
-    phone: "+91 9952204307",
-    tel: "+919952204307",
-    country: "Head Office",
-    address: "Bavani Amman Kovil, No:4, 1st Street, Manimedu, Thandalam, Chennai-600122",
-  },
-  {
-    phone: "+91 9952204307",
-    tel: "+919952204307",
-    country: "Phone",
-    address: "Mon – Sat, 9:00 AM – 6:00 PM IST",
-  },
-  {
-    phone: "",
-    tel: "",
-    country: "Email",
-    address: "thermalscientific2021@gmail.com",
-  },
-  {
-    phone: "",
-    tel: "",
-    country: "Online",
-    address: "indiamart.com/thermalscientificinstruments",
-  },
-];
+export const revalidate = 60;
 
-export default function ContactPage() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [details, setDetails] = useState("");
-  const [consent, setConsent] = useState(false);
+const icons: Record<string, typeof Globe> = { "Head Office": MapPin, Phone, Email: Mail };
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-  }
+export default async function ContactPage() {
+  const [faqs, categories, settings] = await Promise.all([
+    client.fetch(faqsQuery),
+    client.fetch<Industry[]>(industriesQuery),
+    getSiteSettings(),
+  ]);
 
   return (
     <LenisWrapper>
       <Header />
 
       <main>
-        <div className="mx-auto max-w-[1400px] px-6 pt-28 pb-16">
-          {/* Hero */}
-          <section className="pt-16 pb-12">
-            <h1 className="font-heading text-[64px] lg:text-[96px] font-medium tracking-tight leading-none">
+        <section className="mx-auto grid max-w-[1400px] gap-10 px-6 pb-12 pt-14 lg:grid-cols-[1fr_1.15fr] lg:gap-16 lg:pb-20 lg:pt-20">
+          <div>
+            <h1 className="font-heading text-[44px] font-medium leading-none tracking-[-0.04em] lg:text-[76px]">
               Get in Touch
             </h1>
-            <a
-              href="mailto:thermalscientific2021@gmail.com"
-              className="mt-4 block font-heading text-xl lg:text-2xl text-neutral-400 transition-opacity hover:opacity-70"
-            >
-              thermalscientific2021@gmail.com
-            </a>
-          </section>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-neutral-600">
+              Tell us what your laboratory needs and we&apos;ll help you find the right equipment.
+            </p>
 
-          {/* Office cards */}
-          <section className="py-12">
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {offices.map((office) => (
-                <div
-                  key={office.country}
-                  className="rounded-2xl bg-white p-6"
-                >
-                  <a
-                    href={`tel:${office.tel}`}
-                    className="font-heading text-lg font-medium transition-opacity hover:opacity-70"
-                  >
-                    {office.phone}
-                  </a>
-                  <h4 className="mt-4 font-heading text-base font-medium">
-                    {office.country}
-                  </h4>
-                  <p className="mt-1 text-sm text-neutral-500">
-                    {office.address}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
+            <ul className="mt-8 divide-y divide-neutral-200 border-y border-neutral-200 lg:mt-12">
+              {contactCards(settings).map((card) => {
+                const Icon = icons[card.title] ?? Globe;
+                return (
+                  <li key={card.title} className="flex gap-4 py-5">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-brass-light">
+                      <Icon aria-hidden className="size-5" strokeWidth={1.75} />
+                    </span>
+                    <div className="min-w-0">
+                      <h2 className="text-sm text-neutral-500">{card.title}</h2>
+                      {card.link && (
+                        <a
+                          href={card.link.href}
+                          className="inline-block py-0.5 font-heading text-[17px] font-medium tracking-tight [overflow-wrap:anywhere] hover:underline"
+                        >
+                          {card.link.text}
+                        </a>
+                      )}
+                      {card.text && (
+                        <p className="mt-0.5 whitespace-pre-line text-[15px] leading-relaxed text-neutral-600">{card.text}</p>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
 
-          {/* CTA heading */}
-          <section className="py-12">
-            <h2 className="max-w-2xl font-heading text-[28px] font-medium tracking-tight lg:text-[36px]">
-              Have a laboratory equipment requirement? Reach out, and we&apos;ll find the right solution.
-            </h2>
-          </section>
+          <div
+            id="enquiry"
+            className="scroll-mt-28 self-start rounded-[24px] border border-neutral-100 bg-white p-5 shadow-[0_24px_64px_-32px_rgba(12,64,71,0.25)] sm:p-8 lg:p-10"
+          >
+            <h2 className="mb-6 font-heading text-[26px] font-medium tracking-tight lg:text-[32px]">Send an enquiry</h2>
+            <EnquiryForm categories={categories.map((category) => category.sector)} />
+          </div>
+        </section>
 
-          {/* Contact form */}
-          <section className="py-12">
-            <div className="rounded-2xl bg-white p-8">
-              <h3 className="mb-8 font-heading text-xl font-medium tracking-tight">
-                Write to us
-              </h3>
-
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div>
-                  <label
-                    htmlFor="name"
-                    className="mb-2 block font-heading text-xs uppercase tracking-wider text-neutral-400"
-                  >
-                    Your Name
-                  </label>
-                  <input
-                    id="name"
-                    type="text"
-                    placeholder="Your full name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    className="w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm outline-none transition-colors focus:border-neutral-400"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="mb-2 block font-heading text-xs uppercase tracking-wider text-neutral-400"
-                  >
-                    Email
-                  </label>
-                  <input
-                    id="email"
-                    type="email"
-                    placeholder="you@company.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm outline-none transition-colors focus:border-neutral-400"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="details"
-                    className="mb-2 block font-heading text-xs uppercase tracking-wider text-neutral-400"
-                  >
-                    Equipment Requirement
-                  </label>
-                  <textarea
-                    id="details"
-                    placeholder="Tell us the product, application, capacity, temperature range, and quantity you need..."
-                    value={details}
-                    onChange={(e) => setDetails(e.target.value)}
-                    rows={5}
-                    className="w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm outline-none transition-colors focus:border-neutral-400"
-                  />
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <input
-                    id="consent"
-                    type="checkbox"
-                    checked={consent}
-                    onChange={(e) => setConsent(e.target.checked)}
-                    className="mt-1 size-4 rounded border-neutral-300"
-                  />
-                  <label htmlFor="consent" className="text-sm text-neutral-500">
-                    By clicking the Submit button you agree to our{" "}
-                    <a
-                      href="/legal/privacy-policy"
-                      className="underline hover:text-neutral-800"
-                    >
-                      Privacy Policy
-                    </a>{" "}
-                    &amp;{" "}
-                    <a
-                      href="/legal/terms-of-use"
-                      className="underline hover:text-neutral-800"
-                    >
-                      Terms
-                    </a>
-                  </label>
-                </div>
-
-                <PillButton
-                  variant="primary"
-                  type="submit"
-                  className="w-full"
-                >
-                  Send Enquiry
-                </PillButton>
-              </form>
-            </div>
-          </section>
-
-          {/* FAQ */}
-          <section className="py-12">
-            <FAQ />
-          </section>
-
-          {/* CEO Card */}
-          <section className="py-12">
-            <div className="rounded-2xl bg-white p-8">
-              <CEOCard />
-            </div>
-          </section>
-        </div>
+        <FAQ faqs={faqs} />
       </main>
 
       <Footer />

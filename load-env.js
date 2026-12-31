@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 // Load environment variables from .env.local before starting Sanity
 require('dotenv').config({ path: '.env.local' })
 

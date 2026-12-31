@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import * as m from "framer-motion/m";
+import { AnimatePresence } from "framer-motion";
+import { PersonGreeting, PersonPhoto } from "./ContactPerson";
 import { PillButton } from "./PillButton";
 
 interface FAQ {
@@ -37,10 +39,10 @@ export function FAQ({ faqs = [] }: FAQProps) {
   }
 
   return (
-    <section className="py-20">
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 px-6 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+    <section className="py-12 lg:py-20">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-8 px-6 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
         {/* Left column */}
-        <motion.div
+        <m.div
           className="flex flex-col"
           initial={{ opacity: 0, x: -60 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -57,27 +59,27 @@ export function FAQ({ faqs = [] }: FAQProps) {
             working with us.
           </p>
 
-          <p className="mt-auto pt-10 text-sm text-neutral-500">
+          <p className="mt-auto pt-6 lg:pt-10 text-sm text-neutral-500">
             Need to ask something else?
           </p>
 
           <div className="mt-4 rounded-2xl bg-white p-6">
-            <div className="size-14 rounded-full bg-neutral-200" />
+            <PersonPhoto className="size-14" />
             <p className="mt-4 font-heading text-sm font-medium">
-              Hi, I&apos;m Yagesh, Director of Sayaro.
+              <PersonGreeting />
             </p>
             <p className="text-sm text-neutral-500">Reach out anytime.</p>
             <div className="mt-4">
-              <PillButton href="/contact" variant="primary">
+              <PillButton href="/contact#enquiry" variant="primary">
                 Ask Questions
                 <span className="ml-1 text-lg leading-none">&rsaquo;</span>
               </PillButton>
             </div>
           </div>
-        </motion.div>
+        </m.div>
 
         {/* Right column — Accordion */}
-        <motion.div
+        <m.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
@@ -86,7 +88,7 @@ export function FAQ({ faqs = [] }: FAQProps) {
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
-              <motion.div
+              <m.div
                 key={faq._id}
                 variants={staggerItem}
                 className="mb-3 rounded-2xl bg-white"
@@ -101,7 +103,7 @@ export function FAQ({ faqs = [] }: FAQProps) {
                     {faq.question}
                   </h6>
                   <div
-                    className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#13171B] text-white transition-transform duration-300"
+                    className="flex size-10 shrink-0 items-center justify-center rounded-full bg-foreground text-white transition-transform duration-300"
                     style={{ transform: isOpen ? "rotate(180deg)" : "rotate(0deg)" }}
                   >
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -111,7 +113,7 @@ export function FAQ({ faqs = [] }: FAQProps) {
                 </button>
                 <AnimatePresence initial={false}>
                   {isOpen && (
-                    <motion.div
+                    <m.div
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
@@ -121,13 +123,13 @@ export function FAQ({ faqs = [] }: FAQProps) {
                       <p className="px-6 pb-6 text-sm leading-relaxed text-neutral-500">
                         {faq.answer}
                       </p>
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
-              </motion.div>
+              </m.div>
             );
           })}
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

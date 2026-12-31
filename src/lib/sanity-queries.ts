@@ -4,19 +4,14 @@
 // PRODUCTS
 // ============================================
 
-// Get all products
-export const productsQuery = `*[_type == "product"] | order(featured desc, title asc) {
+// Get all products for the listing: featured first, then those with a photo
+export const productsQuery = `*[_type == "product"] | order(coalesce(featured, false) desc, defined(imageUrl) desc, title asc) {
   _id,
   title,
   slug,
   "category": category->{_id, sector, slug},
-  imageUrl,
-  featured,
-  overview,
-  specifications,
-  applications,
-  quickFacts,
-  industries[]->
+  "alsoIn": industries[]._ref,
+  imageUrl
 }`
 
 // Get single product by slug
@@ -28,6 +23,7 @@ export const productQuery = `*[_type == "product" && slug.current == $slug][0] {
   imageUrl,
   featured,
   overview,
+  description,
   specifications,
   applications,
   quickFacts,
@@ -54,18 +50,7 @@ export const productsByIndustryRefQuery = `*[_type == "product" && category._ref
   title,
   slug,
   "category": category->{_id, sector, slug},
-  imageUrl,
-  overview
-}`
-
-// Get products by industry slug
-export const productsByIndustryQuery = `*[_type == "product" && references(*[_type == "industry" && slug.current == $slug]._id)] {
-  _id,
-  title,
-  slug,
-  "category": category->{_id, sector, slug},
-  imageUrl,
-  overview
+  imageUrl
 }`
 
 // ============================================
@@ -127,5 +112,54 @@ export const servicesQuery = `*[_type == "service"] | order(order asc) {
   _id,
   title,
   description,
+  imageUrl,
+  "categories": coalesce(categories[]->{_id, sector, slug}, []),
   order
+}`
+
+// ============================================
+// SINGLE DOCUMENTS
+// ============================================
+
+export const siteSettingsQuery = `*[_id == "siteSettings"][0] {
+  email,
+  phone,
+  address,
+  hours,
+  "socialLinks": coalesce(socialLinks[]{label, url}, []),
+  personName,
+  personRole,
+  personImageUrl,
+  enquiryTitle
+}`
+
+export const homePageQuery = `*[_id == "homePage"][0] {
+  heroTitle,
+  heroText,
+  "heroProducts": coalesce(heroProducts[defined(imageUrl)]{name, examples, imageUrl, height, "category": category->slug.current}, []),
+  quote,
+  "stats": coalesce(stats[]{value, suffix, label}, []),
+  statement,
+  statementText,
+  whyIntro,
+  "whyCards": coalesce(whyCards[]{title, text}, []),
+  "whyImageCards": coalesce(whyImageCards[]{title, text, imageUrl}, []),
+  rating,
+  ratingText,
+  contactTitle,
+  contactText
+}`
+
+export const aboutPageQuery = `*[_id == "aboutPage"][0] {
+  title,
+  introHeading,
+  introText,
+  introImageUrl,
+  "cards": coalesce(cards[]{title, text}, []),
+  rangeText,
+  rangeImageUrl,
+  approachHeading,
+  approachText,
+  approachImageUrl,
+  closingText
 }`

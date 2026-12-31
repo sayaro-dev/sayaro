@@ -1,12 +1,11 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { SectionLabel } from "./SectionLabel";
+import { CmsImage } from "@/components/CmsImage";
+import * as m from "framer-motion/m";
 import { PillButton } from "./PillButton";
 import { AvatarStack } from "./AvatarStack";
-function Stars({ count, color = "text-orange-400" }: { count: number; color?: string }) {
+function Stars({ count, color = "text-brass" }: { count: number; color?: string }) {
   return (
     <div className="flex gap-0.5">
       {Array.from({ length: count }).map((_, i) => (
@@ -30,15 +29,21 @@ interface Testimonial {
 
 interface TestimonialsProps {
   testimonials: Testimonial[];
+  rating?: string;
+  ratingText?: string;
 }
 
-export function Testimonials({ testimonials }: TestimonialsProps) {
+export function Testimonials({ testimonials, rating, ratingText }: TestimonialsProps) {
   // Only duplicate testimonials for carousel effect if we have 4+ items
   // Otherwise it looks like duplicate entries in CMS
   const allReviews = testimonials.length >= 4
     ? [...testimonials, ...testimonials, ...testimonials]
     : testimonials;
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  if (testimonials.length === 0) {
+    return null;
+  }
 
   function scroll(direction: "prev" | "next") {
     const container = scrollRef.current;
@@ -49,21 +54,21 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
   }
 
   return (
-    <section className="py-20">
+    <section className="py-12 lg:py-20">
       <div className="mx-auto max-w-[1400px] px-6">
         {/* Header row — all in one line */}
-        <motion.div
-          className="flex flex-wrap items-center gap-4 mb-12"
+        <m.div
+          className="flex flex-wrap items-center gap-4 mb-8 lg:mb-12"
           initial={{ opacity: 0, y: 60 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] as const }}
         >
           {/* Prev/Next arrows */}
-          <div className="flex gap-2 ml-4">
+          <div className="flex gap-2 lg:ml-4">
             <button
               onClick={() => scroll("prev")}
-              className="flex size-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-[#13171B] transition-colors hover:bg-[#2F6BFF] hover:text-white"
+              className="flex size-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-foreground transition-colors hover:bg-primary hover:text-white"
               aria-label="Previous"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -72,7 +77,7 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
             </button>
             <button
               onClick={() => scroll("next")}
-              className="flex size-10 items-center justify-center rounded-full bg-[#2F6BFF] text-white transition-opacity hover:opacity-80"
+              className="flex size-10 items-center justify-center rounded-full bg-primary text-white transition-opacity hover:opacity-80"
               aria-label="Next"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -81,7 +86,7 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
             </button>
           </div>
 
-          <h2 className="font-heading text-[40px] font-medium tracking-[-0.04em] lg:text-[60px] mx-auto text-center">
+          <h2 className="font-heading order-first w-full text-[36px] font-medium leading-[1.1] tracking-[-0.04em] lg:text-[60px] lg:order-none lg:mx-auto lg:w-auto lg:text-center">
             What Our Clients Say
           </h2>
 
@@ -89,10 +94,10 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
             Request a Quote
             <span className="ml-1 text-lg leading-none">&rsaquo;</span>
           </PillButton>
-        </motion.div>
+        </m.div>
 
         {/* Cards row — rating card + scrollable review cards */}
-        <motion.div
+        <m.div
           className="flex gap-6"
           initial={{ opacity: 0, y: 60 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -100,28 +105,30 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
           transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] as const }}
         >
           {/* Rating card — fixed */}
-          <div className="shrink-0 w-[260px] rounded-2xl bg-white p-8 flex flex-col justify-between hidden lg:flex">
-            <div>
-              <Stars count={5} color="text-green-500" />
-              <p className="mt-3 text-sm font-medium">
-                Trusted by Laboratories
-              </p>
-              <div className="mt-3 flex items-center gap-2">
-                <AvatarStack size={28} />
+          {rating && (
+            <div className="shrink-0 w-[260px] rounded-2xl bg-white p-8 flex flex-col justify-between hidden lg:flex">
+              <div>
+                <Stars count={5} color="text-brass" />
+                <p className="mt-3 text-sm font-medium">
+                  Trusted by Laboratories
+                </p>
+                <div className="mt-3 flex items-center gap-2">
+                  <AvatarStack size={28} />
+                </div>
+                <p className="mt-2 text-xs text-neutral-500">
+                  Research, pharma &amp; industrial labs
+                </p>
               </div>
-              <p className="mt-2 text-xs text-neutral-500">
-                Research, pharma &amp; industrial labs
-              </p>
+              <div>
+                <p className="font-heading text-[72px] font-medium leading-none tracking-tight">
+                  {rating}
+                </p>
+                <p className="mt-2 text-sm text-neutral-500">
+                  {ratingText}
+                </p>
+              </div>
             </div>
-            <div>
-              <p className="font-heading text-[72px] font-medium leading-none tracking-tight">
-                4.9
-              </p>
-              <p className="mt-2 text-sm text-neutral-500">
-                Trusted by Labs<br />Across India
-              </p>
-            </div>
-          </div>
+          )}
 
           {/* Scrollable review cards */}
           <div
@@ -132,12 +139,12 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
               <div
                 key={`${review._id}-${i}`}
                 data-review
-                className="shrink-0 snap-start rounded-2xl bg-white p-8 flex flex-col justify-between"
+                className="shrink-0 snap-start rounded-2xl bg-white p-6 lg:p-8 flex flex-col justify-between"
                 style={{ width: "min(380px, 75vw)" }}
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <Stars count={review.rating || 5} color="text-orange-400" />
+                    <Stars count={review.rating || 5} color="text-brass" />
                     {review.company && (
                       <span className="text-xs text-neutral-400 font-heading">
                         {review.company}
@@ -151,7 +158,7 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
 
                 <div className="mt-8 flex items-center gap-3">
                   {review.imageUrl ? (
-                    <Image
+                    <CmsImage
                       src={review.imageUrl}
                       alt={review.name}
                       width={44}
@@ -172,7 +179,7 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
               </div>
             ))}
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

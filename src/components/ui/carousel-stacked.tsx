@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { CmsImage } from "@/components/CmsImage";
 import {
   motion,
   useMotionValue,
@@ -59,6 +59,11 @@ const getCarouselConfig = (width: number): CarouselConfig => {
   };
 };
 
+function subscribeToResize(onResize: () => void) {
+  window.addEventListener("resize", onResize);
+  return () => window.removeEventListener("resize", onResize);
+}
+
 interface CarouselStackedProps {
   industries: Industry[];
   className?: string;
@@ -67,17 +72,14 @@ interface CarouselStackedProps {
 export function CarouselStacked({ industries, className }: CarouselStackedProps) {
   const scrollProgress = useMotionValue(0);
   const startProgress = React.useRef(0);
-  const [windowWidth, setWindowWidth] = React.useState(0);
+  const windowWidth = React.useSyncExternalStore(
+    subscribeToResize,
+    () => window.innerWidth,
+    () => 0,
+  );
   const isDragging = React.useRef(false);
 
   const total = industries.length;
-
-  React.useEffect(() => {
-    setWindowWidth(window.innerWidth);
-    const handleResize = () => setWindowWidth(window.innerWidth);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   const config = React.useMemo(
     () => getCarouselConfig(windowWidth),
@@ -116,19 +118,16 @@ export function CarouselStacked({ industries, className }: CarouselStackedProps)
 
   return (
     <div className={cn("flex flex-col items-center justify-center w-full overflow-hidden select-none", className)}>
-      <div className="relative w-full max-w-7xl h-80 sm:h-[28rem] lg:h-[32rem] flex items-center justify-center">
-        <motion.div
-          drag="x"
-          dragConstraints={{ left: 0, right: 0 }}
-          onDragStart={handleDragStart}
-          onDrag={(_, info) => {
-            const delta = -info.delta.x / config.sensitivity;
-            scrollProgress.set(scrollProgress.get() + delta);
-          }}
-          onDragEnd={handleDragEnd}
-          className="absolute inset-0 z-50 cursor-grab active:cursor-grabbing"
-        />
-
+      {/* Pan on the container, not an overlay: cards sit on top and would block the swipe */}
+      <motion.div
+        onPanStart={handleDragStart}
+        onPan={(_, info) => {
+          const delta = -info.delta.x / config.sensitivity;
+          scrollProgress.set(scrollProgress.get() + delta);
+        }}
+        onPanEnd={handleDragEnd}
+        className="relative w-full max-w-7xl h-80 sm:h-[28rem] lg:h-[32rem] flex items-center justify-center touch-pan-y cursor-grab active:cursor-grabbing"
+      >
         {industries.map((industry, i) => {
           const slug = typeof industry.slug === 'string' ? industry.slug : industry.slug.current;
           return (
@@ -143,7 +142,7 @@ export function CarouselStacked({ industries, className }: CarouselStackedProps)
             />
           );
         })}
-      </div>
+      </motion.div>
     </div>
   );
 }
@@ -180,9 +179,11 @@ function IndustryCard({ industry, index, total, progress, config, isDragging }: 
     offset,
     (o) => 1 - Math.abs(o) * config.scaleReduction,
   );
+  // With many cards, the far ones would shrink past zero and flip over, so they fade out first
+  const reach = Math.min(total / 2, 5);
   const opacity = useTransform(
     offset,
-    [-total / 2, -total / 2 + 0.5, 0, total / 2 - 0.5, total / 2],
+    [-reach, -reach + 0.5, 0, reach - 0.5, reach],
     [0, 1, 1, 1, 0],
   );
   const zIndex = useTransform(offset, (o) =>
@@ -202,15 +203,17 @@ function IndustryCard({ industry, index, total, progress, config, isDragging }: 
       )}
     >
       <Link
-        href={`/works/industry/${slug}`}
+        href={`/products/category/${slug}`}
+        draggable={false}
         className="block w-full h-full"
         onClick={(e) => { if (isDragging.current) e.preventDefault(); }}
       >
         {imageUrl ? (
-          <Image
+          <CmsImage
             src={imageUrl}
             alt={industry.sector}
             fill
+            draggable={false}
             className="object-cover transition-transform duration-700 group-hover:scale-110"
             sizes="(max-width: 640px) 192px, (max-width: 1024px) 256px, 288px"
           />

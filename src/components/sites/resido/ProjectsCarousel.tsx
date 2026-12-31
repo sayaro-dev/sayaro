@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
-import { motion } from "framer-motion";
+import Link from "next/link";
+import { CmsImage } from "@/components/CmsImage";
+import * as m from "framer-motion/m";
 import { SectionLabel } from "./SectionLabel";
 interface Product {
   _id: string;
@@ -25,6 +26,10 @@ export function ProjectsCarousel({ products }: ProjectsCarouselProps) {
     : products;
   const scrollRef = useRef<HTMLDivElement>(null);
 
+  if (products.length === 0) {
+    return null;
+  }
+
   function scroll(direction: "prev" | "next") {
     const container = scrollRef.current;
     if (!container) return;
@@ -34,11 +39,11 @@ export function ProjectsCarousel({ products }: ProjectsCarouselProps) {
   }
 
   return (
-    <section className="py-20 overflow-hidden">
+    <section className="py-12 lg:py-20 overflow-hidden">
       <div className="mx-auto max-w-[1400px] px-6">
         {/* Header row — same pattern as Testimonials */}
-        <motion.div
-          className="flex flex-wrap items-center gap-4 mb-12"
+        <m.div
+          className="flex flex-wrap items-center gap-4 mb-8 lg:mb-12"
           initial={{ opacity: 0, y: 60 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
@@ -46,10 +51,10 @@ export function ProjectsCarousel({ products }: ProjectsCarouselProps) {
         >
           <SectionLabel>Our Products</SectionLabel>
 
-          <div className="flex gap-2">
+          <div className="ml-auto flex gap-2 lg:ml-0">
             <button
               onClick={() => scroll("prev")}
-              className="flex size-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-[#13171B] transition-colors hover:bg-[#2F6BFF] hover:text-white"
+              className="flex size-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-foreground transition-colors hover:bg-primary hover:text-white"
               aria-label="Previous"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -58,7 +63,7 @@ export function ProjectsCarousel({ products }: ProjectsCarouselProps) {
             </button>
             <button
               onClick={() => scroll("next")}
-              className="flex size-10 items-center justify-center rounded-full bg-[#2F6BFF] text-white transition-opacity hover:opacity-80"
+              className="flex size-10 items-center justify-center rounded-full bg-primary text-white transition-opacity hover:opacity-80"
               aria-label="Next"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -67,17 +72,17 @@ export function ProjectsCarousel({ products }: ProjectsCarouselProps) {
             </button>
           </div>
 
-          <h2 className="font-heading text-[40px] font-medium tracking-[-0.04em] lg:text-[60px] mx-auto text-center">
+          <h2 className="font-heading order-first w-full text-[36px] font-medium leading-[1.1] tracking-[-0.04em] lg:text-[60px] lg:order-none lg:mx-auto lg:w-auto lg:text-center">
             Featured Products
           </h2>
 
           <p className="ml-auto max-w-[280px] text-sm text-neutral-500 text-right hidden lg:block">
-            Explore laboratory equipment across our five core product families.
+            A selection from our laboratory equipment range.
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Carousel */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 60 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
@@ -88,9 +93,9 @@ export function ProjectsCarousel({ products }: ProjectsCarouselProps) {
             className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-hide"
           >
             {allProjects.map((project, i) => (
-              <a
+              <Link
                 key={`${project._id}-${i}`}
-                href={`/works/${project.slug.current}`}
+                href={`/products/${project.slug.current}`}
                 className="group shrink-0 snap-start"
                 style={{ width: "min(520px, 80vw)" }}
               >
@@ -103,10 +108,11 @@ export function ProjectsCarousel({ products }: ProjectsCarouselProps) {
                   </div>
                   <div className="relative aspect-[5/4] overflow-hidden rounded-xl">
                     {project.imageUrl ? (
-                      <Image
+                      <CmsImage
                         src={project.imageUrl}
                         alt={project.title}
                         fill
+                        sizes="(max-width: 768px) 100vw, 480px"
                         className="object-cover"
                       />
                     ) : (
@@ -125,10 +131,10 @@ export function ProjectsCarousel({ products }: ProjectsCarouselProps) {
                     {project.category?.sector}
                   </p>
                 </div>
-              </a>
+              </Link>
             ))}
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

@@ -1,19 +1,27 @@
 import { defineType, defineField } from 'sanity'
-import { R2ImageInput } from '../components/R2ImageInput'
+import { imageInput } from '../components/R2ImageInput'
+import { MarkdownInput } from '../components/MarkdownInput'
 
 export const product = defineType({
   name: 'product',
   title: 'Product',
   type: 'document',
+  groups: [
+    { name: 'basics', title: 'Basics', default: true },
+    { name: 'description', title: 'Description' },
+    { name: 'details', title: 'Specs & details' },
+  ],
   fields: [
     defineField({
       name: 'title',
+      group: 'basics',
       title: 'Product Title',
       type: 'string',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'slug',
+      group: 'basics',
       title: 'Slug',
       type: 'slug',
       options: {
@@ -24,21 +32,33 @@ export const product = defineType({
     }),
     defineField({
       name: 'category',
-      title: 'Category (Industry)',
+      group: 'basics',
+      title: 'Product Category',
       type: 'reference',
       to: [{ type: 'industry' }],
-      description: 'Primary industry this product belongs to',
+      description: 'The category this product is listed under',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'imageUrl',
+      group: 'basics',
       title: 'Product Image',
       type: 'url',
-      components: { input: R2ImageInput },
-      validation: (Rule) => Rule.required(),
+      components: {
+        input: imageInput({
+          width: 1600,
+          height: 1200,
+          fit: 'contain',
+          folder: 'products',
+          hint: 'A white or transparent background looks best. Keep the product in the middle: product cards trim the edges.',
+        }),
+      },
+      // Only a warning, so a product without a photo can still be edited. Relative: photos bundled with the site.
+      validation: (Rule) => [Rule.uri({ allowRelative: true }), Rule.required().warning('Add a photo of this product')],
     }),
     defineField({
       name: 'featured',
+      group: 'basics',
       title: 'Featured Product',
       type: 'boolean',
       description: 'Display this product on homepage and featured sections',
@@ -46,13 +66,24 @@ export const product = defineType({
     }),
     defineField({
       name: 'overview',
-      title: 'Overview',
+      group: 'basics',
+      title: 'Short Summary',
       type: 'text',
       rows: 4,
-      description: 'Brief product description',
+      description: 'One or two sentences, shown under the product name and on cards',
+    }),
+    defineField({
+      name: 'description',
+      group: 'description',
+      title: 'Full Description (Markdown)',
+      type: 'text',
+      rows: 18,
+      components: { input: MarkdownInput },
+      description: '## Heading   **bold**   - bullet   1. numbered   [link](https://…)   | table | cells |',
     }),
     defineField({
       name: 'specifications',
+      group: 'details',
       title: 'Specifications',
       type: 'array',
       of: [
@@ -83,6 +114,7 @@ export const product = defineType({
     }),
     defineField({
       name: 'applications',
+      group: 'details',
       title: 'Applications',
       type: 'array',
       of: [{ type: 'string' }],
@@ -90,6 +122,7 @@ export const product = defineType({
     }),
     defineField({
       name: 'quickFacts',
+      group: 'details',
       title: 'Quick Facts',
       type: 'array',
       of: [{ type: 'string' }],
@@ -97,7 +130,8 @@ export const product = defineType({
     }),
     defineField({
       name: 'industries',
-      title: 'Related Industries',
+      group: 'details',
+      title: 'Also Show In',
       type: 'array',
       of: [
         {
@@ -105,7 +139,7 @@ export const product = defineType({
           to: [{ type: 'industry' }],
         },
       ],
-      description: 'Industries this product serves',
+      description: 'Other categories that should list this product too',
     }),
   ],
   preview: {
