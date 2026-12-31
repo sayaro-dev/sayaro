@@ -53,7 +53,7 @@ export function ProjectsCarousel({ products }: ProjectsCarouselProps) {
           <div className="ml-auto flex gap-2 lg:ml-0">
             <button
               onClick={() => scroll("prev")}
-              className="flex size-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-[#13171B] transition-colors hover:bg-[#2F6BFF] hover:text-white"
+              className="flex size-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-foreground transition-colors hover:bg-primary hover:text-white"
               aria-label="Previous"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -62,7 +62,7 @@ export function ProjectsCarousel({ products }: ProjectsCarouselProps) {
             </button>
             <button
               onClick={() => scroll("next")}
-              className="flex size-10 items-center justify-center rounded-full bg-[#2F6BFF] text-white transition-opacity hover:opacity-80"
+              className="flex size-10 items-center justify-center rounded-full bg-primary text-white transition-opacity hover:opacity-80"
               aria-label="Next"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -76,7 +76,7 @@ export function ProjectsCarousel({ products }: ProjectsCarouselProps) {
           </h2>
 
           <p className="ml-auto max-w-[280px] text-sm text-neutral-500 text-right hidden lg:block">
-            Explore laboratory equipment across our five core product families.
+            A selection from our laboratory equipment range.
           </p>
         </motion.div>
 
