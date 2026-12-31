@@ -1,6 +1,7 @@
 import { defineConfig } from 'sanity'
 import { structureTool } from 'sanity/structure'
 import { visionTool } from '@sanity/vision'
+import { LogoMark } from './src/components/Logo'
 import { schemaTypes } from './sanity/schemas'
 
 // One document each: edited in place, never created twice or deleted
@@ -21,6 +22,7 @@ const sitePath = (doc: { _type: string; slug?: { current?: string } }) => {
 export default defineConfig({
   name: 'default',
   title: 'Sayaro CMS',
+  icon: LogoMark,
 
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'du8mcd05',
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || 'production',
