@@ -5,8 +5,8 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { SectionLabel } from "./SectionLabel";
 import { ImagePlaceholder } from "./ImagePlaceholder";
 
-function ScrollWord({ word, progress }: { word: string; progress: import("framer-motion").MotionValue<number> }) {
-  const opacity = useTransform(progress, [0, 1], [0.15, 1]);
+function ScrollWord({ word, progress, range }: { word: string; progress: import("framer-motion").MotionValue<number>; range: [number, number] }) {
+  const opacity = useTransform(progress, range, [0.15, 1]);
   return (
     <motion.span style={{ opacity }} className="inline-block mr-[0.3em]">
       {word}
@@ -37,10 +37,9 @@ function ScrollRevealText({
       {words.map((word, i) => {
         const start = i / words.length;
         const end = start + 1 / words.length;
-        const wordProgress = useTransform(scrollYProgress, [start, end], [0, 1]);
         return (
-          <span key={i} className={i < splitAt ? "text-[#13171B]" : "text-neutral-400"}>
-            <ScrollWord word={word} progress={wordProgress} />
+          <span key={i} className={i < splitAt ? "text-foreground" : "text-neutral-400"}>
+            <ScrollWord word={word} progress={scrollYProgress} range={[start, end]} />
           </span>
         );
       })}
