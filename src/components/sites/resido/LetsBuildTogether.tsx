@@ -18,7 +18,7 @@ function CheckIcon() {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="shrink-0 mt-0.5 text-white/70"
+      className="shrink-0 mt-0.5 text-brass-light"
     >
       <path d="M9 12l2 2 4-4" />
       <circle cx="12" cy="12" r="10" />
@@ -38,13 +38,13 @@ export function LetsBuildTogether() {
   }
 
   const inputClasses =
-    "w-full border border-neutral-200 bg-neutral-50 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F6BFF]/20";
+    "w-full border border-neutral-200 bg-neutral-50 rounded-xl px-4 py-3 text-base lg:text-sm focus:outline-none focus:ring-2 focus:ring-primary/20";
 
   return (
-    <section className="py-20 max-w-[1400px] mx-auto px-6">
+    <section className="py-12 lg:py-20 max-w-[1400px] mx-auto px-6">
       <div className="relative">
-        {/* Blue background card */}
-        <div className="rounded-[24px] bg-[#2F6BFF] px-8 py-12 lg:px-12 lg:py-16 lg:min-h-[520px]">
+        {/* Petrol background card */}
+        <div className="rounded-[24px] bg-primary px-5 py-8 sm:px-8 sm:py-12 lg:px-12 lg:py-16 lg:min-h-[520px]">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
             {/* Left — heading + bullets + contact card */}
             <motion.div
@@ -58,7 +58,7 @@ export function LetsBuildTogether() {
                 {settings.enquiryTitle}
               </h2>
 
-              <div className="mt-6 flex flex-wrap gap-6">
+              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
                 <div className="flex items-center gap-2">
                   <CheckIcon />
                   <span className="text-sm text-white/80">
@@ -92,7 +92,7 @@ export function LetsBuildTogether() {
 
             {/* Right — spacer on mobile, form card overlaps on desktop */}
             <div className="lg:hidden">
-              {/* Form for mobile — inside the blue card */}
+              {/* Form for mobile — inside the petrol card */}
               <div className="rounded-2xl bg-white p-6">
                 <h3 className="font-heading text-xl font-medium tracking-tight">
                   Have an equipment requirement?
