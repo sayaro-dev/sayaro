@@ -118,19 +118,16 @@ export function CarouselStacked({ industries, className }: CarouselStackedProps)
 
   return (
     <div className={cn("flex flex-col items-center justify-center w-full overflow-hidden select-none", className)}>
-      <div className="relative w-full max-w-7xl h-80 sm:h-[28rem] lg:h-[32rem] flex items-center justify-center">
-        <motion.div
-          drag="x"
-          dragConstraints={{ left: 0, right: 0 }}
-          onDragStart={handleDragStart}
-          onDrag={(_, info) => {
-            const delta = -info.delta.x / config.sensitivity;
-            scrollProgress.set(scrollProgress.get() + delta);
-          }}
-          onDragEnd={handleDragEnd}
-          className="absolute inset-0 z-50 cursor-grab active:cursor-grabbing"
-        />
-
+      {/* Pan on the container, not an overlay: cards sit on top and would block the swipe */}
+      <motion.div
+        onPanStart={handleDragStart}
+        onPan={(_, info) => {
+          const delta = -info.delta.x / config.sensitivity;
+          scrollProgress.set(scrollProgress.get() + delta);
+        }}
+        onPanEnd={handleDragEnd}
+        className="relative w-full max-w-7xl h-80 sm:h-[28rem] lg:h-[32rem] flex items-center justify-center touch-pan-y cursor-grab active:cursor-grabbing"
+      >
         {industries.map((industry, i) => {
           const slug = typeof industry.slug === 'string' ? industry.slug : industry.slug.current;
           return (
@@ -145,7 +142,7 @@ export function CarouselStacked({ industries, className }: CarouselStackedProps)
             />
           );
         })}
-      </div>
+      </motion.div>
     </div>
   );
 }
@@ -205,6 +202,7 @@ function IndustryCard({ industry, index, total, progress, config, isDragging }: 
     >
       <Link
         href={`/works/industry/${slug}`}
+        draggable={false}
         className="block w-full h-full"
         onClick={(e) => { if (isDragging.current) e.preventDefault(); }}
       >
@@ -213,6 +211,7 @@ function IndustryCard({ industry, index, total, progress, config, isDragging }: 
             src={imageUrl}
             alt={industry.sector}
             fill
+            draggable={false}
             className="object-cover transition-transform duration-700 group-hover:scale-110"
             sizes="(max-width: 640px) 192px, (max-width: 1024px) 256px, 288px"
           />
