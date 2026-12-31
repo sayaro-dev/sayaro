@@ -1,49 +1,21 @@
-"use client";
-
-import { useState } from "react";
 import { Header } from "@/components/ui/header-2";
 import { Footer } from "@/components/sites/resido/Footer";
 import { LenisWrapper } from "@/components/sites/resido/LenisWrapper";
-import { PillButton } from "@/components/sites/resido/PillButton";
+import { ContactForm } from "@/components/sites/resido/ContactForm";
 import { CEOCard } from "@/components/sites/resido/CEOCard";
 import { FAQ } from "@/components/sites/resido/FAQ";
+import { contactCards } from "@/lib/contact-cards";
+import { getSiteSettings } from "@/lib/site-content";
+import { client } from "@/lib/sanity";
+import { faqsQuery } from "@/lib/sanity-queries";
 
-const offices = [
-  {
-    phone: "+91 9952204307",
-    tel: "+919952204307",
-    country: "Head Office",
-    address: "Bavani Amman Kovil, No:4, 1st Street, Manimedu, Thandalam, Chennai-600122",
-  },
-  {
-    phone: "+91 9952204307",
-    tel: "+919952204307",
-    country: "Phone",
-    address: "Mon – Sat, 9:00 AM – 6:00 PM IST",
-  },
-  {
-    phone: "",
-    tel: "",
-    country: "Email",
-    address: "thermalscientific2021@gmail.com",
-  },
-  {
-    phone: "",
-    tel: "",
-    country: "Online",
-    address: "indiamart.com/thermalscientificinstruments",
-  },
-];
+export const revalidate = 60;
 
-export default function ContactPage() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [details, setDetails] = useState("");
-  const [consent, setConsent] = useState(false);
-
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-  }
+export default async function ContactPage() {
+  const [faqs, settings] = await Promise.all([
+    client.fetch(faqsQuery),
+    getSiteSettings(),
+  ]);
 
   return (
     <LenisWrapper>
@@ -57,10 +29,10 @@ export default function ContactPage() {
               Get in Touch
             </h1>
             <a
-              href="mailto:thermalscientific2021@gmail.com"
-              className="mt-4 block font-heading text-xl lg:text-2xl text-neutral-400 transition-opacity hover:opacity-70"
+              href={`mailto:${settings.email}`}
+              className="mt-4 block py-1 font-heading text-lg lg:text-2xl text-neutral-400 transition-opacity hover:opacity-70"
             >
-              thermalscientific2021@gmail.com
+              {settings.email}
             </a>
           </section>
 
@@ -103,92 +75,7 @@ export default function ContactPage() {
                 Write to us
               </h3>
 
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div>
-                  <label
-                    htmlFor="name"
-                    className="mb-2 block font-heading text-xs uppercase tracking-wider text-neutral-400"
-                  >
-                    Your Name
-                  </label>
-                  <input
-                    id="name"
-                    type="text"
-                    placeholder="Your full name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    className="w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm outline-none transition-colors focus:border-neutral-400"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="mb-2 block font-heading text-xs uppercase tracking-wider text-neutral-400"
-                  >
-                    Email
-                  </label>
-                  <input
-                    id="email"
-                    type="email"
-                    placeholder="you@company.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm outline-none transition-colors focus:border-neutral-400"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="details"
-                    className="mb-2 block font-heading text-xs uppercase tracking-wider text-neutral-400"
-                  >
-                    Equipment Requirement
-                  </label>
-                  <textarea
-                    id="details"
-                    placeholder="Tell us the product, application, capacity, temperature range, and quantity you need..."
-                    value={details}
-                    onChange={(e) => setDetails(e.target.value)}
-                    rows={5}
-                    className="w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm outline-none transition-colors focus:border-neutral-400"
-                  />
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <input
-                    id="consent"
-                    type="checkbox"
-                    checked={consent}
-                    onChange={(e) => setConsent(e.target.checked)}
-                    className="mt-1 size-4 rounded border-neutral-300"
-                  />
-                  <label htmlFor="consent" className="text-sm text-neutral-500">
-                    By clicking the Submit button you agree to our{" "}
-                    <a
-                      href="/legal/privacy-policy"
-                      className="underline hover:text-neutral-800"
-                    >
-                      Privacy Policy
-                    </a>{" "}
-                    &amp;{" "}
-                    <a
-                      href="/legal/terms-of-use"
-                      className="underline hover:text-neutral-800"
-                    >
-                      Terms
-                    </a>
-                  </label>
-                </div>
-
-                <PillButton
-                  variant="primary"
-                  type="submit"
-                  className="w-full"
-                >
-                  Send Enquiry
-                </PillButton>
-              </form>
+              <ContactForm />
             </div>
           </section>
 
