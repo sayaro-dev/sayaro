@@ -4,19 +4,15 @@
 // PRODUCTS
 // ============================================
 
-// Get all products
-export const productsQuery = `*[_type == "product"] | order(featured desc, title asc) {
+// Get all products for the listing: featured first, then those with a photo
+export const productsQuery = `*[_type == "product"] | order(coalesce(featured, false) desc, defined(imageUrl) desc, title asc) {
   _id,
   title,
   slug,
   "category": category->{_id, sector, slug},
+  "alsoIn": industries[]._ref,
   imageUrl,
-  featured,
-  overview,
-  specifications,
-  applications,
-  quickFacts,
-  industries[]->
+  overview
 }`
 
 // Get single product by slug
