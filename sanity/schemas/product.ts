@@ -5,15 +5,22 @@ export const product = defineType({
   name: 'product',
   title: 'Product',
   type: 'document',
+  groups: [
+    { name: 'basics', title: 'Basics', default: true },
+    { name: 'description', title: 'Description' },
+    { name: 'details', title: 'Specs & details' },
+  ],
   fields: [
     defineField({
       name: 'title',
+      group: 'basics',
       title: 'Product Title',
       type: 'string',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'slug',
+      group: 'basics',
       title: 'Slug',
       type: 'slug',
       options: {
@@ -32,6 +39,7 @@ export const product = defineType({
     }),
     defineField({
       name: 'imageUrl',
+      group: 'basics',
       title: 'Product Image',
       type: 'url',
       components: { input: R2ImageInput },
@@ -39,6 +47,7 @@ export const product = defineType({
     }),
     defineField({
       name: 'featured',
+      group: 'basics',
       title: 'Featured Product',
       type: 'boolean',
       description: 'Display this product on homepage and featured sections',
@@ -53,6 +62,7 @@ export const product = defineType({
     }),
     defineField({
       name: 'specifications',
+      group: 'details',
       title: 'Specifications',
       type: 'array',
       of: [
@@ -83,6 +93,7 @@ export const product = defineType({
     }),
     defineField({
       name: 'applications',
+      group: 'details',
       title: 'Applications',
       type: 'array',
       of: [{ type: 'string' }],
@@ -90,6 +101,7 @@ export const product = defineType({
     }),
     defineField({
       name: 'quickFacts',
+      group: 'details',
       title: 'Quick Facts',
       type: 'array',
       of: [{ type: 'string' }],
