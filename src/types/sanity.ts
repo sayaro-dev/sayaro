@@ -15,6 +15,7 @@ export interface Product {
   imageUrl: string
   featured: boolean
   overview?: string
+  description?: string // Markdown
   specifications?: Array<{
     key: string
     value: string
