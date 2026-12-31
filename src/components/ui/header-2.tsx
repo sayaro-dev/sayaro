@@ -16,14 +16,8 @@ const links = [
   { label: "Contact", href: "/contact" },
 ];
 
-const socialLinks = [
-  {
-    letters: "IM",
-    href: "https://www.indiamart.com/thermalscientificinstruments",
-  },
-];
-
 export function Header() {
+  const { email, socialLinks } = useSiteSettings();
   const [open, setOpen] = React.useState(false);
   const scrolled = useScroll(10);
 
@@ -130,21 +124,21 @@ export function Header() {
 
             <div className="flex flex-wrap items-center gap-6 text-sm">
               <a
-                href="mailto:thermalscientific2021@gmail.com"
+                href={`mailto:${email}`}
                 className="font-heading transition-opacity hover:opacity-60"
               >
-                thermalscientific2021@gmail.com
+                {email}
               </a>
               <div className="flex items-center gap-4">
                 {socialLinks.map((social) => (
                   <a
-                    key={social.href}
-                    href={social.href}
+                    key={social.url}
+                    href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-heading transition-opacity hover:opacity-60"
                   >
-                    {social.letters}
+                    {social.label}
                   </a>
                 ))}
               </div>
