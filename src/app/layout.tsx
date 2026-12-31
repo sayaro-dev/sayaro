@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     "Explore laboratory and scientific equipment from Sayaro — autoclaves, incubators, furnaces, fume hoods, laminar flow systems, and water baths for research, pharmaceutical, industrial, and educational laboratories.",
   icons: {
     icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: `${R2_URL}/brand/sayaro-icon-1798735626118.svg`, type: "image/svg+xml" },
     ],
   },
 };
