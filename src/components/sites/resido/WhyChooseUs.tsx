@@ -143,10 +143,10 @@ const cardIcons = [
 
 export function WhyChooseUs({ content }: { content: HomePageContent }) {
   return (
-    <section id="why-sayaro" className="py-20 scroll-mt-28">
+    <section id="why-sayaro" className="py-12 lg:py-20 scroll-mt-28">
       <div className="mx-auto max-w-[1400px] px-6">
         <motion.div
-          className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between"
+          className="flex flex-col-reverse gap-4 lg:flex-row lg:items-start lg:justify-between"
           initial={{ opacity: 0, y: 60 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
@@ -157,14 +157,14 @@ export function WhyChooseUs({ content }: { content: HomePageContent }) {
             className="max-w-3xl font-heading text-[24px] font-medium leading-tight tracking-tight lg:text-[40px]"
             colorSplit={6}
           />
-          <h2 className="shrink-0 font-heading text-[40px] lg:text-[60px] font-medium tracking-[-0.04em]">
+          <h2 className="shrink-0 font-heading text-[36px] leading-[1.1] lg:text-[60px] font-medium tracking-[-0.04em]">
             Why Sayaro
           </h2>
         </motion.div>
 
         {/* Row 1 — 3 text cards with large illustration icons */}
         <motion.div
-          className="mt-12 grid gap-6 lg:grid-cols-3"
+          className="mt-8 lg:mt-12 grid gap-6 lg:grid-cols-3"
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
