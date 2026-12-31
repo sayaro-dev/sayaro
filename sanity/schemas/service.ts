@@ -1,13 +1,14 @@
 import { defineType, defineField } from 'sanity'
+import { imageField } from './fields'
 
 export const service = defineType({
   name: 'service',
-  title: 'Service',
+  title: 'What We Offer',
   type: 'document',
   fields: [
     defineField({
       name: 'title',
-      title: 'Service Title',
+      title: 'Title',
       type: 'string',
       validation: (Rule) => Rule.required(),
     }),
@@ -16,7 +17,16 @@ export const service = defineType({
       title: 'Description',
       type: 'text',
       rows: 3,
-      description: 'Brief description of the service',
+      description: 'One or two sentences, shown when the item is open',
+    }),
+    imageField('imageUrl', 'Photo', { width: 1200, height: 900, fit: 'contain', folder: 'offer', hint: 'Shown on white, next to the list on computers and inside the open item on phones.' }),
+    defineField({
+      name: 'categories',
+      title: 'Product Categories',
+      type: 'array',
+      of: [{ type: 'reference', to: [{ type: 'industry' }] }],
+      validation: (Rule) => Rule.unique(),
+      description: 'Shown as links to the matching products',
     }),
     defineField({
       name: 'order',

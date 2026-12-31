@@ -11,8 +11,7 @@ export const productsQuery = `*[_type == "product"] | order(coalesce(featured, f
   slug,
   "category": category->{_id, sector, slug},
   "alsoIn": industries[]._ref,
-  imageUrl,
-  overview
+  imageUrl
 }`
 
 // Get single product by slug
@@ -51,18 +50,7 @@ export const productsByIndustryRefQuery = `*[_type == "product" && category._ref
   title,
   slug,
   "category": category->{_id, sector, slug},
-  imageUrl,
-  overview
-}`
-
-// Get products by industry slug
-export const productsByIndustryQuery = `*[_type == "product" && references(*[_type == "industry" && slug.current == $slug]._id)] {
-  _id,
-  title,
-  slug,
-  "category": category->{_id, sector, slug},
-  imageUrl,
-  overview
+  imageUrl
 }`
 
 // ============================================
@@ -124,9 +112,10 @@ export const servicesQuery = `*[_type == "service"] | order(order asc) {
   _id,
   title,
   description,
+  imageUrl,
+  "categories": coalesce(categories[]->{_id, sector, slug}, []),
   order
 }`
-
 
 // ============================================
 // SINGLE DOCUMENTS
@@ -147,12 +136,11 @@ export const siteSettingsQuery = `*[_id == "siteSettings"][0] {
 export const homePageQuery = `*[_id == "homePage"][0] {
   heroTitle,
   heroText,
-  "heroProducts": coalesce(heroProducts[defined(imageUrl)]{name, examples, imageUrl, height}, []),
+  "heroProducts": coalesce(heroProducts[defined(imageUrl)]{name, examples, imageUrl, height, "category": category->slug.current}, []),
   quote,
   "stats": coalesce(stats[]{value, suffix, label}, []),
   statement,
   statementText,
-  servicesQuote,
   whyIntro,
   "whyCards": coalesce(whyCards[]{title, text}, []),
   "whyImageCards": coalesce(whyImageCards[]{title, text, imageUrl}, []),

@@ -17,7 +17,7 @@ export const homePage = defineType({
     { name: 'hero', title: 'Hero', default: true },
     { name: 'about', title: 'About Sayaro' },
     { name: 'why', title: 'Why Sayaro' },
-    { name: 'proof', title: 'Quote & rating' },
+    { name: 'proof', title: 'Rating' },
     { name: 'contact', title: 'Contact' },
   ],
   fields: [
@@ -25,7 +25,7 @@ export const homePage = defineType({
     defineField({ name: 'heroText', title: 'Text', type: 'text', rows: 3, group: 'hero' }),
     defineField({
       name: 'heroProducts',
-      title: 'Product Families',
+      title: 'Product Categories',
       type: 'array',
       group: 'hero',
       description: 'The equipment line-up. Names also run in the moving strip below it.',
@@ -35,6 +35,7 @@ export const homePage = defineType({
           fields: [
             defineField({ name: 'name', title: 'Name', type: 'string', validation: (Rule) => Rule.required() }),
             defineField({ name: 'examples', title: 'Examples', type: 'string' }),
+            defineField({ name: 'category', title: 'Opens This Category', type: 'reference', to: [{ type: 'industry' }], description: 'Leave empty to open all products' }),
             imageField('imageUrl', 'Image', { width: 800, height: 800, fit: 'contain', folder: 'home', hint: 'Use a PNG or WebP with a transparent background, cropped close to the product.' }),
             defineField({ name: 'height', title: 'Height on Screen (px)', type: 'number', initialValue: 260, validation: (Rule) => Rule.min(80).max(340) }),
           ],
@@ -65,7 +66,6 @@ export const homePage = defineType({
     defineField({ name: 'whyIntro', title: 'Intro', type: 'text', rows: 3, group: 'why' }),
     cardField('whyCards', 'Cards', 'why'),
     cardField('whyImageCards', 'Image Cards', 'why', { width: 1600, height: 900, fit: 'cover', folder: 'home', hint: 'Text covers the bottom on computers, so keep the subject near the top.' }),
-    defineField({ name: 'servicesQuote', title: 'Quote Beside Services', type: 'text', rows: 3, group: 'proof', description: 'Leave empty to hide' }),
     defineField({ name: 'rating', title: 'Rating', type: 'string', group: 'proof', description: 'Leave empty to hide the rating card' }),
     defineField({ name: 'ratingText', title: 'Rating Text', type: 'string', group: 'proof' }),
     defineField({ name: 'contactTitle', title: 'Heading', type: 'string', group: 'contact' }),

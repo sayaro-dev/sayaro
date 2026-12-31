@@ -24,7 +24,7 @@ export const aboutPage = defineType({
     imageField('introImageUrl', 'Intro Image', { width: 1600, height: 1200, fit: 'cover', folder: 'about' }, 'intro'),
     cardField('cards', 'Cards', 'cards'),
     defineField({ name: 'rangeText', title: 'Text', type: 'text', rows: 3, group: 'range' }),
-    imageField('rangeImageUrl', 'Image', { width: 2100, height: 900, fit: 'cover', folder: 'about', hint: 'Wide banner. Text covers the bottom on computers, so keep the subject near the top.' }, 'range'),
+    imageField('rangeImageUrl', 'Image', { width: 2100, height: 900, fit: 'cover', folder: 'about', hint: 'Wide banner' }, 'range'),
     defineField({ name: 'approachHeading', title: 'Heading', type: 'text', rows: 3, group: 'approach' }),
     defineField({ name: 'approachText', title: 'Text', type: 'text', rows: 3, group: 'approach' }),
     imageField('approachImageUrl', 'Image', { width: 1600, height: 1200, fit: 'cover', folder: 'about' }, 'approach'),

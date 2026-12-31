@@ -51,11 +51,11 @@ export const defaultHomePage: HomePageContent = {
   heroText:
     "Sterilization, incubation, thermal processing, airflow and temperature-controlled baths, matched to what your laboratory needs.",
   heroProducts: [
-    { name: "Sterilization", examples: "Autoclaves and sterilizers", imageUrl: `${R2_URL}/home/range-autoclave-1798735626118_367.webp`, height: 290 },
-    { name: "Life science", examples: "Incubators and test chambers", imageUrl: `${R2_URL}/home/range-chamber-1798735626118_291.webp`, height: 300 },
-    { name: "Thermal processing", examples: "Ovens, furnaces and hot plates", imageUrl: `${R2_URL}/home/range-oven-1798735626118_394.webp`, height: 215 },
-    { name: "Safety and airflow", examples: "Fume hoods and laminar flow", imageUrl: `${R2_URL}/home/range-fume-hood-1798735626118_156.webp`, height: 340 },
-    { name: "Thermal baths", examples: "Water baths, oil baths and shakers", imageUrl: `${R2_URL}/home/range-water-bath-1798735626118_463.webp`, height: 130 },
+    { name: "Autoclaves", examples: "Vertical, horizontal and cement", imageUrl: `${R2_URL}/home/range-autoclave-1798735626118_367.webp`, height: 290 },
+    { name: "Humidity Equipment", examples: "Humidity cabinets and chambers", imageUrl: `${R2_URL}/home/range-chamber-1798735626118_291.webp`, height: 300 },
+    { name: "Hot Air Ovens", examples: "Laboratory and industrial ovens", imageUrl: `${R2_URL}/home/range-oven-1798735626118_394.webp`, height: 215 },
+    { name: "Clean Air Equipment", examples: "Laminar air flow cabinets", imageUrl: `${R2_URL}/home/range-laminar-1798740143482_402.webp`, height: 300 },
+    { name: "Water Baths", examples: "Single wall, double wall and more", imageUrl: `${R2_URL}/home/range-water-bath-1798735626118_463.webp`, height: 130 },
   ],
   quote: "Precision equipment configured around your laboratory's requirements.",
   stats: [
@@ -67,8 +67,6 @@ export const defaultHomePage: HomePageContent = {
     "We supply laboratory and scientific equipment focused on quality and reliability. Our work spans sterilization, incubation, thermal processing, safety, and thermal baths.",
   statementText:
     "We work with laboratories to understand their requirements and recommend the right equipment for their applications.",
-  servicesQuote:
-    "Sayaro delivers reliable equipment on time. We've equipped our entire lab through them — quality and support have been consistently excellent.",
   whyIntro:
     "We combine precision engineering, custom manufacturing, and strict quality assurance to deliver laboratory equipment you can rely on.",
   whyCards: [

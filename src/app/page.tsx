@@ -33,7 +33,7 @@ export default async function Home() {
         <TrustMarquee names={content.heroProducts.map((p) => p.name)} />
         <AboutBlock content={content} />
         <ProjectsCarousel products={featuredProducts} />
-        <Services services={services} quote={content.servicesQuote} />
+        <Services services={services} />
         <WhyChooseUs content={content} />
         <Testimonials
           testimonials={testimonials}

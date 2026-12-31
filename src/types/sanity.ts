@@ -63,6 +63,8 @@ export interface Service {
   _type: 'service'
   title: string
   description?: string
+  imageUrl?: string
+  categories: Array<{ _id: string; sector: string; slug: Slug }>
   order: number
 }
 
@@ -84,12 +86,11 @@ export interface SiteSettings {
 export interface HomePageContent {
   heroTitle: string
   heroText?: string
-  heroProducts: Array<{ name: string; examples?: string; imageUrl: string; height?: number }>
+  heroProducts: Array<{ name: string; examples?: string; imageUrl: string; height?: number; category?: string }>
   quote?: string
   stats: Array<{ value: number; suffix?: string; label: string }>
   statement?: string
   statementText?: string
-  servicesQuote?: string
   whyIntro?: string
   whyCards: Array<{ title: string; text?: string }>
   whyImageCards: Array<{ title: string; text?: string; imageUrl?: string }>
