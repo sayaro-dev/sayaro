@@ -38,11 +38,11 @@ export function ProjectsCarousel({ products }: ProjectsCarouselProps) {
   }
 
   return (
-    <section className="py-20 overflow-hidden">
+    <section className="py-12 lg:py-20 overflow-hidden">
       <div className="mx-auto max-w-[1400px] px-6">
         {/* Header row — same pattern as Testimonials */}
         <motion.div
-          className="flex flex-wrap items-center gap-4 mb-12"
+          className="flex flex-wrap items-center gap-4 mb-8 lg:mb-12"
           initial={{ opacity: 0, y: 60 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
@@ -50,7 +50,7 @@ export function ProjectsCarousel({ products }: ProjectsCarouselProps) {
         >
           <SectionLabel>Our Products</SectionLabel>
 
-          <div className="flex gap-2">
+          <div className="ml-auto flex gap-2 lg:ml-0">
             <button
               onClick={() => scroll("prev")}
               className="flex size-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-[#13171B] transition-colors hover:bg-[#2F6BFF] hover:text-white"
@@ -71,7 +71,7 @@ export function ProjectsCarousel({ products }: ProjectsCarouselProps) {
             </button>
           </div>
 
-          <h2 className="font-heading text-[40px] font-medium tracking-[-0.04em] lg:text-[60px] mx-auto text-center">
+          <h2 className="font-heading order-first w-full text-[36px] font-medium leading-[1.1] tracking-[-0.04em] lg:text-[60px] lg:order-none lg:mx-auto lg:w-auto lg:text-center">
             Featured Products
           </h2>
 
