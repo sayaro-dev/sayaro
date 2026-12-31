@@ -7,12 +7,22 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-switzer), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-fragment-mono), ui-monospace, monospace;
-  --color-teal: #2F6BFF;
-  --color-teal-dark: #2558D4;
-  --color-divider: oklch(0.76 0 0);
-  --color-light-gray: oklch(0.97 0 0);
-  --color-card: oklch(1 0 0);
-  --color-card-foreground: #13171B;
+  /* Brand: petrol is --primary; brass is for the logo and small accents */
+  --color-brass: #B98A4B;
+  --color-brass-light: #D9AE72;
+  --color-divider: #CBD8D9;
+  --color-card: #FFFFFF;
+  --color-card-foreground: var(--foreground);
+  /* Greys tinted towards petrol, replacing Tailwind's neutral scale */
+  --color-neutral-50: #F6F9F9;
+  --color-neutral-100: #EEF3F3;
+  --color-neutral-200: #DCE5E6;
+  --color-neutral-300: #CBD8D9;
+  --color-neutral-400: #5F7478;
+  --color-neutral-500: #51666A;
+  --color-neutral-600: #40575C;
+  --color-neutral-700: #2B4C52;
+  --color-neutral-800: #1A444A;
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
