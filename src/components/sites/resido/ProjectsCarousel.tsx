@@ -25,6 +25,10 @@ export function ProjectsCarousel({ products }: ProjectsCarouselProps) {
     : products;
   const scrollRef = useRef<HTMLDivElement>(null);
 
+  if (products.length === 0) {
+    return null;
+  }
+
   function scroll(direction: "prev" | "next") {
     const container = scrollRef.current;
     if (!container) return;
