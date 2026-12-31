@@ -44,21 +44,21 @@
 }
 
 :root {
-  --background: #FAFAFA;
-  --foreground: #13171B;
-  --primary: #2F6BFF;
-  --primary-foreground: #FAFAFA;
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: #13171B;
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: #13171B;
+  --background: #F6F9F9;
+  --foreground: #0C4047;
+  --primary: #0C4047;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EEF3F3;
+  --secondary-foreground: #0C4047;
+  --muted: #EEF3F3;
+  --muted-foreground: #51666A;
+  --accent: #EEF3F3;
+  --accent-foreground: #0C4047;
   --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: #FAFAFA;
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: #2F6BFF;
+  --destructive-foreground: #FFFFFF;
+  --border: #CBD8D9;
+  --input: #CBD8D9;
+  --ring: #0C4047;
 }
 
 @layer base {
