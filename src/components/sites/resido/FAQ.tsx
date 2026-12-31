@@ -38,8 +38,8 @@ export function FAQ({ faqs = [] }: FAQProps) {
   }
 
   return (
-    <section className="py-20">
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 px-6 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+    <section className="py-12 lg:py-20">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-8 px-6 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
         {/* Left column */}
         <motion.div
           className="flex flex-col"
@@ -58,7 +58,7 @@ export function FAQ({ faqs = [] }: FAQProps) {
             working with us.
           </p>
 
-          <p className="mt-auto pt-10 text-sm text-neutral-500">
+          <p className="mt-auto pt-6 lg:pt-10 text-sm text-neutral-500">
             Need to ask something else?
           </p>
 
@@ -102,7 +102,7 @@ export function FAQ({ faqs = [] }: FAQProps) {
                     {faq.question}
                   </h6>
                   <div
-                    className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#13171B] text-white transition-transform duration-300"
+                    className="flex size-10 shrink-0 items-center justify-center rounded-full bg-foreground text-white transition-transform duration-300"
                     style={{ transform: isOpen ? "rotate(180deg)" : "rotate(0deg)" }}
                   >
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
