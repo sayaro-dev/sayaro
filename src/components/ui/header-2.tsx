@@ -37,7 +37,7 @@ export function Header() {
       className={cn(
         "sticky top-2 z-50 mx-auto mt-4 w-[calc(100%-2rem)] rounded-2xl border bg-background px-2 md:px-4 lg:w-[calc(100%-3rem)] shadow-sm transition-all duration-500 ease-out",
         scrolled && !open
-          ? "max-w-[1100px] border-neutral-200/60 bg-[#FAFAFA]/80 shadow-md backdrop-blur-lg md:top-4"
+          ? "max-w-[1100px] border-neutral-200/60 bg-background/80 shadow-md backdrop-blur-lg md:top-4"
           : "max-w-[1400px] border-neutral-200"
       )}
     >
@@ -60,7 +60,7 @@ export function Header() {
           {links.map((link) => (
             <Link
               key={link.label}
-              className="rounded-lg px-4 py-2 font-heading text-base font-medium text-neutral-700 transition-colors hover:bg-[#13171B] hover:text-white"
+              className="rounded-lg px-4 py-2 font-heading text-base font-medium text-neutral-700 transition-colors hover:bg-foreground hover:text-white"
               href={link.href}
             >
               {link.label}
@@ -117,7 +117,7 @@ export function Header() {
                   placeholder="you@company.com"
                   className="w-full min-w-0 flex-1 rounded-full border border-neutral-200 px-5 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-black/10"
                 />
-                <button className="rounded-full bg-[#2F6BFF] px-5 py-2.5 font-heading text-sm font-medium text-white transition-opacity hover:opacity-80">
+                <button className="rounded-full bg-primary px-5 py-2.5 font-heading text-sm font-medium text-white transition-opacity hover:opacity-80">
                   Subscribe
                 </button>
               </div>
