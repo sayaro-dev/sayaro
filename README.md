@@ -30,8 +30,20 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run build` | Production build |
 | `npm run lint` | ESLint check |
 | `npm run typecheck` | TypeScript check |
-| `npm test` | Upload API access checks |
+| `npm test` | Upload API and enquiry form checks |
 | `npm run check` | All of the above plus a build; run before every push |
+
+## Enquiries
+
+Both enquiry forms save to a Google Sheet through `/api/enquiry`. To connect a sheet:
+
+1. Create a Google Sheet with the account that should own the enquiries, then open **Extensions → Apps Script**.
+2. Replace the code there with `scripts/google-sheet.gs` and paste the value of `GOOGLE_SHEET_SECRET` (any long random text) into its first constant.
+3. Choose `setup` in the toolbar, press **Run** and allow the permissions. This creates the "Enquiries" tab.
+4. Press **Deploy → New deployment → Web app**. Execute as **Me**, access **Anyone**. The secret is what keeps others out.
+5. Put the web app URL in `GOOGLE_SHEET_URL`, locally and on the host.
+
+After changing the script, use **Deploy → Manage deployments → Edit → New version** so the URL stays the same.
 
 ## Deploying
 
@@ -44,8 +56,9 @@ Open [http://localhost:3000](http://localhost:3000).
 
 - `/` — Homepage
 - `/about` — About
-- `/works` — Portfolio
-- `/works/[slug]` — Project detail
+- `/products` — All products, with search and categories
+- `/products/category/[slug]` — One category
+- `/products/[slug]` — Product detail
 - `/contact` — Contact
 - `/legal/privacy-policy` — Privacy Policy
 - `/legal/terms-of-use` — Terms of Use
