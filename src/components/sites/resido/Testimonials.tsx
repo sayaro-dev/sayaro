@@ -40,6 +40,10 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
     : testimonials;
   const scrollRef = useRef<HTMLDivElement>(null);
 
+  if (testimonials.length === 0) {
+    return null;
+  }
+
   function scroll(direction: "prev" | "next") {
     const container = scrollRef.current;
     if (!container) return;
