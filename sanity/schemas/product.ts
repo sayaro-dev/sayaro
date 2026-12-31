@@ -1,5 +1,6 @@
 import { defineType, defineField } from 'sanity'
-import { R2ImageInput } from '../components/R2ImageInput'
+import { imageInput } from '../components/R2ImageInput'
+import { MarkdownInput } from '../components/MarkdownInput'
 
 export const product = defineType({
   name: 'product',
@@ -42,8 +43,17 @@ export const product = defineType({
       group: 'basics',
       title: 'Product Image',
       type: 'url',
-      components: { input: R2ImageInput },
-      validation: (Rule) => Rule.required(),
+      components: {
+        input: imageInput({
+          width: 1600,
+          height: 1200,
+          fit: 'contain',
+          folder: 'products',
+          hint: 'A white or transparent background looks best. Keep the product in the middle: product cards trim the edges.',
+        }),
+      },
+      // Only a warning, so a product without a photo can still be edited. Relative: photos bundled with the site.
+      validation: (Rule) => [Rule.uri({ allowRelative: true }), Rule.required().warning('Add a photo of this product')],
     }),
     defineField({
       name: 'featured',
@@ -55,10 +65,20 @@ export const product = defineType({
     }),
     defineField({
       name: 'overview',
-      title: 'Overview',
+      group: 'basics',
+      title: 'Short Summary',
       type: 'text',
       rows: 4,
-      description: 'Brief product description',
+      description: 'One or two sentences, shown under the product name and on cards',
+    }),
+    defineField({
+      name: 'description',
+      group: 'description',
+      title: 'Full Description (Markdown)',
+      type: 'text',
+      rows: 18,
+      components: { input: MarkdownInput },
+      description: '## Heading   **bold**   - bullet   1. numbered   [link](https://…)   | table | cells |',
     }),
     defineField({
       name: 'specifications',
