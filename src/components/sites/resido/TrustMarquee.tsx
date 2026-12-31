@@ -1,13 +1,13 @@
 "use client";
 
-import { motion } from "framer-motion";
+import * as m from "framer-motion/m";
 
 export function TrustMarquee({ names }: { names: string[] }) {
   return (
     <section className="bg-white py-6 mt-6 border-y border-divider">
       <div className="mx-auto max-w-[1400px] px-6">
         {/* Logo marquee */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 60 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
@@ -29,7 +29,7 @@ export function TrustMarquee({ names }: { names: string[] }) {
               ))}
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

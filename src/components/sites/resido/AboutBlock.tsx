@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import * as m from "framer-motion/m";
+import { useInView, useScroll, useTransform } from "framer-motion";
 import { useSiteSettings } from "@/components/SiteSettingsProvider";
 import type { HomePageContent } from "@/types/sanity";
 import { LogoMark } from "@/components/Logo";
@@ -56,9 +57,9 @@ function AnimatedCounter({
 function ScrollWord({ word, progress, range }: { word: string; progress: import("framer-motion").MotionValue<number>; range: [number, number] }) {
   const opacity = useTransform(progress, range, [0.15, 1]);
   return (
-    <motion.span style={{ opacity }} className="inline-block mr-[0.3em]">
+    <m.span style={{ opacity }} className="inline-block mr-[0.3em]">
       {word}
-    </motion.span>
+    </m.span>
   );
 }
 
@@ -102,7 +103,7 @@ export function AboutBlock({ content }: { content: HomePageContent }) {
     <section className="py-12 lg:py-20">
       <div className="mx-auto max-w-[1400px] px-6">
         <div className="flex flex-col lg:mt-10 lg:flex-row gap-10 lg:gap-16">
-          <motion.div
+          <m.div
             className="lg:w-[45%] flex flex-col"
             initial={{ opacity: 0, x: -60 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -137,9 +138,9 @@ export function AboutBlock({ content }: { content: HomePageContent }) {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             className="lg:w-[55%] flex"
             initial={{ opacity: 0, x: 60 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -162,7 +163,7 @@ export function AboutBlock({ content }: { content: HomePageContent }) {
                 </p>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </div>
 
       </div>

@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Inter, Fragment_Mono } from "next/font/google";
 import { R2_URL } from "@/lib/r2-image";
 import { LogoIntro } from "@/components/LogoIntro";
+import { MotionProvider } from "@/components/MotionProvider";
 import { SiteSettingsProvider } from "@/components/SiteSettingsProvider";
 import { getSiteSettings } from "@/lib/site-content";
 import "./globals.css";
@@ -42,6 +43,7 @@ const fragmentMono = Fragment_Mono({
   weight: ["400"],
   variable: "--font-fragment-mono",
   display: "swap",
+  preload: false, // only code in Markdown uses it
 });
 
 export const metadata: Metadata = {
@@ -63,13 +65,14 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning // LogoIntro sets data-intro before React loads
       className={`${switzer.variable} ${inter.variable} ${fragmentMono.variable} antialiased`}
     >
       <body>
         <LogoIntro />
         <SiteSettingsProvider value={await getSiteSettings()}>
-          {children}
+          <MotionProvider>{children}</MotionProvider>
         </SiteSettingsProvider>
       </body>
     </html>

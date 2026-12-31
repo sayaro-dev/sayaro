@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { CmsImage } from "@/components/CmsImage";
-import { motion } from "framer-motion";
+import * as m from "framer-motion/m";
 import { PillButton } from "./PillButton";
 import { AvatarStack } from "./AvatarStack";
 function Stars({ count, color = "text-brass" }: { count: number; color?: string }) {
@@ -57,7 +57,7 @@ export function Testimonials({ testimonials, rating, ratingText }: TestimonialsP
     <section className="py-12 lg:py-20">
       <div className="mx-auto max-w-[1400px] px-6">
         {/* Header row — all in one line */}
-        <motion.div
+        <m.div
           className="flex flex-wrap items-center gap-4 mb-8 lg:mb-12"
           initial={{ opacity: 0, y: 60 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -94,10 +94,10 @@ export function Testimonials({ testimonials, rating, ratingText }: TestimonialsP
             Request a Quote
             <span className="ml-1 text-lg leading-none">&rsaquo;</span>
           </PillButton>
-        </motion.div>
+        </m.div>
 
         {/* Cards row — rating card + scrollable review cards */}
-        <motion.div
+        <m.div
           className="flex gap-6"
           initial={{ opacity: 0, y: 60 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -179,7 +179,7 @@ export function Testimonials({ testimonials, rating, ratingText }: TestimonialsP
               </div>
             ))}
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );
