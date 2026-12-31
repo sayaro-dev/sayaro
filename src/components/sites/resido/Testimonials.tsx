@@ -30,9 +30,11 @@ interface Testimonial {
 
 interface TestimonialsProps {
   testimonials: Testimonial[];
+  rating?: string;
+  ratingText?: string;
 }
 
-export function Testimonials({ testimonials }: TestimonialsProps) {
+export function Testimonials({ testimonials, rating, ratingText }: TestimonialsProps) {
   // Only duplicate testimonials for carousel effect if we have 4+ items
   // Otherwise it looks like duplicate entries in CMS
   const allReviews = testimonials.length >= 4
@@ -104,28 +106,30 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
           transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] as const }}
         >
           {/* Rating card — fixed */}
-          <div className="shrink-0 w-[260px] rounded-2xl bg-white p-8 flex flex-col justify-between hidden lg:flex">
-            <div>
-              <Stars count={5} color="text-green-500" />
-              <p className="mt-3 text-sm font-medium">
-                Trusted by Laboratories
-              </p>
-              <div className="mt-3 flex items-center gap-2">
-                <AvatarStack size={28} />
+          {rating && (
+            <div className="shrink-0 w-[260px] rounded-2xl bg-white p-8 flex flex-col justify-between hidden lg:flex">
+              <div>
+                <Stars count={5} color="text-brass" />
+                <p className="mt-3 text-sm font-medium">
+                  Trusted by Laboratories
+                </p>
+                <div className="mt-3 flex items-center gap-2">
+                  <AvatarStack size={28} />
+                </div>
+                <p className="mt-2 text-xs text-neutral-500">
+                  Research, pharma &amp; industrial labs
+                </p>
               </div>
-              <p className="mt-2 text-xs text-neutral-500">
-                Research, pharma &amp; industrial labs
-              </p>
+              <div>
+                <p className="font-heading text-[72px] font-medium leading-none tracking-tight">
+                  {rating}
+                </p>
+                <p className="mt-2 text-sm text-neutral-500">
+                  {ratingText}
+                </p>
+              </div>
             </div>
-            <div>
-              <p className="font-heading text-[72px] font-medium leading-none tracking-tight">
-                4.9
-              </p>
-              <p className="mt-2 text-sm text-neutral-500">
-                Trusted by Labs<br />Across India
-              </p>
-            </div>
-          </div>
+          )}
 
           {/* Scrollable review cards */}
           <div
