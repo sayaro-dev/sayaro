@@ -11,31 +11,37 @@ import { FAQ } from "@/components/sites/resido/FAQ";
 import { ContactCTA } from "@/components/sites/resido/ContactCTA";
 import { LetsBuildTogether } from "@/components/sites/resido/LetsBuildTogether";
 import { Footer } from "@/components/sites/resido/Footer";
+import { getHomePage } from "@/lib/site-content";
 import { client } from "@/lib/sanity";
 import { featuredProductsQuery, testimonialsQuery, faqsQuery, servicesQuery } from "@/lib/sanity-queries";
 
 export const revalidate = 60;
 
 export default async function Home() {
-  const [featuredProducts, testimonials, faqs, services] = await Promise.all([
+  const [featuredProducts, testimonials, faqs, services, content] = await Promise.all([
     client.fetch(featuredProductsQuery),
     client.fetch(testimonialsQuery),
     client.fetch(faqsQuery),
     client.fetch(servicesQuery),
+    getHomePage(),
   ]);
   return (
     <LenisWrapper>
       <Header />
       <main>
-        <Hero />
-        <TrustMarquee />
-        <AboutBlock />
+        <Hero content={content} />
+        <TrustMarquee names={content.heroProducts.map((p) => p.name)} />
+        <AboutBlock content={content} />
         <ProjectsCarousel products={featuredProducts} />
-        <Services services={services} />
-        <WhyChooseUs />
-        <Testimonials testimonials={testimonials} />
+        <Services services={services} quote={content.servicesQuote} />
+        <WhyChooseUs content={content} />
+        <Testimonials
+          testimonials={testimonials}
+          rating={content.rating}
+          ratingText={content.ratingText}
+        />
         <FAQ faqs={faqs} />
-        <ContactCTA />
+        <ContactCTA content={content} />
         <LetsBuildTogether />
       </main>
       <Footer />
