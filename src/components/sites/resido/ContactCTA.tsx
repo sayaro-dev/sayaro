@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import * as m from "framer-motion/m";
 import { useSiteSettings } from "@/components/SiteSettingsProvider";
 import { contactCards } from "@/lib/contact-cards";
 import type { HomePageContent } from "@/types/sanity";
@@ -24,7 +24,7 @@ export function ContactCTA({ content }: { content: HomePageContent }) {
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-12 lg:gap-16">
           {/* Left — heading + offices */}
           <div>
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 60 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
@@ -36,9 +36,9 @@ export function ContactCTA({ content }: { content: HomePageContent }) {
               <p className="text-neutral-500 mt-3">
                 {content.contactText}
               </p>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               className="mt-8 grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:mt-12 lg:gap-y-10 min-[87.5rem]:grid-cols-4"
               initial={{ opacity: 0, y: 60 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -66,11 +66,11 @@ export function ContactCTA({ content }: { content: HomePageContent }) {
                   )}
                 </div>
               ))}
-            </motion.div>
+            </m.div>
           </div>
 
           {/* Right — Business Inquiry card */}
-          <motion.div
+          <m.div
             className="rounded-2xl bg-white p-6 lg:p-8 h-fit lg:sticky lg:top-[100px]"
             initial={{ opacity: 0, x: 60 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -100,7 +100,7 @@ export function ContactCTA({ content }: { content: HomePageContent }) {
                 <span className="ml-1 text-lg leading-none">&rsaquo;</span>
               </PillButton>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

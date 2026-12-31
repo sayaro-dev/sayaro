@@ -1,19 +1,23 @@
+import { Globe, Mail, MapPin, Phone } from "lucide-react";
 import { Header } from "@/components/ui/header-2";
 import { Footer } from "@/components/sites/resido/Footer";
 import { LenisWrapper } from "@/components/sites/resido/LenisWrapper";
-import { ContactForm } from "@/components/sites/resido/ContactForm";
-import { CEOCard } from "@/components/sites/resido/CEOCard";
+import { EnquiryForm } from "@/components/sites/resido/EnquiryForm";
 import { FAQ } from "@/components/sites/resido/FAQ";
 import { contactCards } from "@/lib/contact-cards";
 import { getSiteSettings } from "@/lib/site-content";
 import { client } from "@/lib/sanity";
-import { faqsQuery } from "@/lib/sanity-queries";
+import { faqsQuery, industriesQuery } from "@/lib/sanity-queries";
+import type { Industry } from "@/types/sanity";
 
 export const revalidate = 60;
 
+const icons: Record<string, typeof Globe> = { "Head Office": MapPin, Phone, Email: Mail };
+
 export default async function ContactPage() {
-  const [faqs, settings] = await Promise.all([
+  const [faqs, categories, settings] = await Promise.all([
     client.fetch(faqsQuery),
+    client.fetch<Industry[]>(industriesQuery),
     getSiteSettings(),
   ]);
 
@@ -22,74 +26,53 @@ export default async function ContactPage() {
       <Header />
 
       <main>
-        <div className="mx-auto max-w-[1400px] px-6 pb-8 pt-6 lg:pb-16 lg:pt-28">
-          {/* Hero */}
-          <section className="pb-6 pt-8 lg:pb-12 lg:pt-16">
-            <h1 className="font-heading text-[48px] lg:text-[96px] font-medium tracking-tight leading-none">
+        <section className="mx-auto grid max-w-[1400px] gap-10 px-6 pb-12 pt-14 lg:grid-cols-[1fr_1.15fr] lg:gap-16 lg:pb-20 lg:pt-20">
+          <div>
+            <h1 className="font-heading text-[44px] font-medium leading-none tracking-[-0.04em] lg:text-[76px]">
               Get in Touch
             </h1>
-            <a
-              href={`mailto:${settings.email}`}
-              className="mt-4 block py-1 font-heading text-lg lg:text-2xl text-neutral-400 transition-opacity hover:opacity-70"
-            >
-              {settings.email}
-            </a>
-          </section>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-neutral-600">
+              Tell us what your laboratory needs and we&apos;ll help you find the right equipment.
+            </p>
 
-          {/* Office cards */}
-          <section className="py-6 lg:py-12">
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-6 lg:grid-cols-4">
-              {contactCards(settings).map((card) => (
-                <div key={card.title} className="rounded-2xl bg-white p-6">
-                  <h2 className="font-heading text-base font-medium">{card.title}</h2>
-                  {card.link && (
-                    <a
-                      href={card.link.href}
-                      className="mt-1 inline-block py-1 text-sm transition-opacity [overflow-wrap:anywhere] hover:opacity-70"
-                    >
-                      {card.link.text}
-                    </a>
-                  )}
-                  {card.text && (
-                    <p className="mt-1 whitespace-pre-line text-sm text-neutral-500">
-                      {card.text}
-                    </p>
-                  )}
-                </div>
-              ))}
-            </div>
-          </section>
+            <ul className="mt-8 divide-y divide-neutral-200 border-y border-neutral-200 lg:mt-12">
+              {contactCards(settings).map((card) => {
+                const Icon = icons[card.title] ?? Globe;
+                return (
+                  <li key={card.title} className="flex gap-4 py-5">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-brass-light">
+                      <Icon aria-hidden className="size-5" strokeWidth={1.75} />
+                    </span>
+                    <div className="min-w-0">
+                      <h2 className="text-sm text-neutral-500">{card.title}</h2>
+                      {card.link && (
+                        <a
+                          href={card.link.href}
+                          className="inline-block py-0.5 font-heading text-[17px] font-medium tracking-tight [overflow-wrap:anywhere] hover:underline"
+                        >
+                          {card.link.text}
+                        </a>
+                      )}
+                      {card.text && (
+                        <p className="mt-0.5 whitespace-pre-line text-[15px] leading-relaxed text-neutral-600">{card.text}</p>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
 
-          {/* CTA heading */}
-          <section className="py-6 lg:py-12">
-            <h2 className="max-w-2xl font-heading text-[28px] font-medium leading-tight tracking-tight lg:text-[36px]">
-              Have a laboratory equipment requirement? Reach out, and we&apos;ll find the right solution.
-            </h2>
-          </section>
+          <div
+            id="enquiry"
+            className="scroll-mt-28 self-start rounded-[24px] border border-neutral-100 bg-white p-5 shadow-[0_24px_64px_-32px_rgba(12,64,71,0.25)] sm:p-8 lg:p-10"
+          >
+            <h2 className="mb-6 font-heading text-[26px] font-medium tracking-tight lg:text-[32px]">Send an enquiry</h2>
+            <EnquiryForm categories={categories.map((category) => category.sector)} />
+          </div>
+        </section>
 
-          {/* Contact form */}
-          <section className="py-6 lg:py-12">
-            <div className="rounded-2xl bg-white p-6 lg:p-8">
-              <h3 className="mb-8 font-heading text-xl font-medium tracking-tight">
-                Write to us
-              </h3>
-
-              <ContactForm />
-            </div>
-          </section>
-
-          {/* FAQ */}
-          <section className="-mx-6">
-            <FAQ faqs={faqs} />
-          </section>
-
-          {/* CEO Card */}
-          <section className="py-6 lg:py-12">
-            <div className="rounded-2xl bg-white p-6 lg:p-8">
-              <CEOCard />
-            </div>
-          </section>
-        </div>
+        <FAQ faqs={faqs} />
       </main>
 
       <Footer />
