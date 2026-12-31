@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef } from "react";
+import { CmsImage } from "@/components/CmsImage";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { SectionLabel } from "./SectionLabel";
+import type { HomePageContent } from "@/types/sanity";
 import { ImagePlaceholder } from "./ImagePlaceholder";
 
 function ScrollWord({ word, progress, range }: { word: string; progress: import("framer-motion").MotionValue<number>; range: [number, number] }) {
@@ -61,12 +62,9 @@ const staggerItem = {
   },
 };
 
-const textCards = [
-  {
-    title: "Precision Engineering",
-    description: "Advanced engineering solutions designed for accuracy, durability, and high operational performance across all laboratory applications.",
-    icon: (
-      <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+const cardIcons = [
+  (
+      <svg key="target" width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
         {/* 3D target base — ellipse for depth */}
         <ellipse cx="50" cy="78" rx="40" ry="10" stroke="currentColor" strokeWidth="2.5" />
         {/* Outer ring */}
@@ -93,13 +91,9 @@ const textCards = [
         <line x1="96" y1="34" x2="92" y2="30" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         <line x1="96" y1="34" x2="100" y2="30" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
-    ),
-  },
-  {
-    title: "Custom Manufacturing",
-    description: "Laboratory equipment tailored to your industry-specific requirements — capacity, dimensions, temperature range, and configuration.",
-    icon: (
-      <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  ),
+  (
+      <svg key="puzzle" width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
         {/* Left puzzle piece — filled */}
         <path
           d="M16 42 h14 v-4 c0-8 14-8 14 0 v4 h14 v14 h-4 c-8 0-8 14 0 14 h4 v14 h-14 v4 c0 8-14 8-14 0 v-4 h-14 z"
@@ -117,13 +111,9 @@ const textCards = [
         {/* Small dots for extra flair */}
         <circle cx="56" cy="14" r="2" fill="currentColor" />
       </svg>
-    ),
-  },
-  {
-    title: "Quality Assurance",
-    description: "Strict quality control procedures ensuring reliable performance and consistent product standards across every instrument we deliver.",
-    icon: (
-      <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  ),
+  (
+      <svg key="clipboard" width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
         {/* Clipboard board */}
         <rect x="14" y="22" width="58" height="82" rx="6" stroke="currentColor" strokeWidth="3.5" />
         {/* Clipboard clip */}
@@ -148,11 +138,10 @@ const textCards = [
         {/* Pen top */}
         <circle cx="83" cy="46" r="2.5" fill="currentColor" />
       </svg>
-    ),
-  },
+  ),
 ];
 
-export function WhyChooseUs() {
+export function WhyChooseUs({ content }: { content: HomePageContent }) {
   return (
     <section id="why-sayaro" className="py-20 scroll-mt-28">
       <div className="mx-auto max-w-[1400px] px-6">
@@ -164,7 +153,7 @@ export function WhyChooseUs() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] as const }}
         >
           <ScrollRevealText
-            text="We combine precision engineering, custom manufacturing, and strict quality assurance to deliver laboratory equipment you can rely on."
+            text={content.whyIntro ?? ""}
             className="max-w-3xl font-heading text-[24px] font-medium leading-tight tracking-tight lg:text-[40px]"
             colorSplit={6}
           />
@@ -181,22 +170,22 @@ export function WhyChooseUs() {
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
         >
-          {textCards.map((card) => (
+          {content.whyCards.map((card, i) => (
             <motion.div
               key={card.title}
               variants={staggerItem}
               whileHover={{ y: -8, transition: { type: "spring", stiffness: 300, damping: 20 } }}
             >
-              <div className="flex h-full min-h-[360px] flex-col rounded-2xl bg-white border border-neutral-100 p-8">
-                <div className="flex flex-1 items-center justify-center text-[#13171B]">
-                  {card.icon}
+              <div className="flex h-full flex-col rounded-2xl bg-white border border-neutral-100 p-6 lg:min-h-[360px] lg:p-8">
+                <div className="flex flex-1 items-center justify-center text-foreground">
+                  {cardIcons[i % cardIcons.length]}
                 </div>
                 <div className="mt-auto pt-6">
                   <h4 className="font-heading text-[20px] font-medium tracking-tight">
                     {card.title}
                   </h4>
                   <p className="mt-2 text-sm leading-relaxed text-neutral-500">
-                    {card.description}
+                    {card.text}
                   </p>
                 </div>
               </div>
@@ -206,48 +195,32 @@ export function WhyChooseUs() {
 
         {/* Row 2 — 2 image cards with overlay text */}
         <div className="mt-6 grid gap-6 lg:grid-cols-[3fr_2fr]">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] as const }}
-            whileHover={{ y: -8, transition: { type: "spring", stiffness: 300, damping: 20 } }}
-          >
-            <div className="relative overflow-hidden rounded-2xl h-[320px] lg:h-[380px] border border-neutral-100">
-              <ImagePlaceholder label="Experienced Team" className="h-full w-full" />
-              <div className="absolute bottom-0 left-0 p-8 z-10">
-                <h4 className="font-heading text-[22px] font-medium tracking-tight text-[#13171B]">
-                  Experienced Team
-                </h4>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-500 max-w-sm">
-                  Skilled professionals with deep expertise in laboratory
-                  engineering, manufacturing, and scientific infrastructure
-                  solutions.
-                </p>
+          {content.whyImageCards.map((card, i) => (
+            <motion.div
+              key={card.title}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.6, delay: 0.1 * (i + 1), ease: [0.16, 1, 0.3, 1] as const }}
+              whileHover={{ y: -8, transition: { type: "spring", stiffness: 300, damping: 20 } }}
+            >
+              <div className="relative overflow-hidden rounded-2xl lg:h-[380px] border border-neutral-100">
+                {card.imageUrl ? (
+                  <CmsImage src={card.imageUrl} alt="" width={900} height={600} sizes="(max-width: 1024px) 100vw, 60vw" className="h-[180px] w-full object-cover lg:h-full" />
+                ) : (
+                  <ImagePlaceholder label={card.title} className="h-[180px] w-full lg:h-full" />
+                )}
+                <div className="p-6 lg:absolute lg:inset-x-0 lg:bottom-0 lg:z-10 lg:bg-linear-to-t lg:from-white lg:via-white/90 lg:to-transparent lg:p-8 lg:pt-16">
+                  <h4 className="font-heading text-[22px] font-medium tracking-tight text-foreground">
+                    {card.title}
+                  </h4>
+                  <p className="mt-2 text-sm leading-relaxed text-neutral-500 max-w-sm">
+                    {card.text}
+                  </p>
+                </div>
               </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] as const }}
-            whileHover={{ y: -8, transition: { type: "spring", stiffness: 300, damping: 20 } }}
-          >
-            <div className="relative overflow-hidden rounded-2xl h-[320px] lg:h-[380px] border border-neutral-100">
-              <ImagePlaceholder label="End-to-End Support" className="h-full w-full" />
-              <div className="absolute bottom-0 left-0 p-8 z-10">
-                <h4 className="font-heading text-[22px] font-medium tracking-tight text-[#13171B]">
-                  End-to-End Support
-                </h4>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-500 max-w-sm">
-                  From design and fabrication to installation and ongoing
-                  support — complete laboratory solutions under one roof.
-                </p>
-              </div>
-            </div>
-          </motion.div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
