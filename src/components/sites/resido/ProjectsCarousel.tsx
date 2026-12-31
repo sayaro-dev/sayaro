@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
+import { CmsImage } from "@/components/CmsImage";
 import { motion } from "framer-motion";
 import { SectionLabel } from "./SectionLabel";
 interface Product {
@@ -107,10 +107,11 @@ export function ProjectsCarousel({ products }: ProjectsCarouselProps) {
                   </div>
                   <div className="relative aspect-[5/4] overflow-hidden rounded-xl">
                     {project.imageUrl ? (
-                      <Image
+                      <CmsImage
                         src={project.imageUrl}
                         alt={project.title}
                         fill
+                        sizes="(max-width: 768px) 100vw, 480px"
                         className="object-cover"
                       />
                     ) : (
