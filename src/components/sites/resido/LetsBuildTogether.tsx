@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useSiteSettings } from "@/components/SiteSettingsProvider";
+import { openEnquiryEmail } from "@/lib/enquiry";
+import { PersonGreeting, PersonPhoto } from "./ContactPerson";
 import { PillButton } from "./PillButton";
 
 function CheckIcon() {
@@ -24,9 +27,15 @@ function CheckIcon() {
 }
 
 export function LetsBuildTogether() {
+  const settings = useSiteSettings();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [details, setDetails] = useState("");
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    openEnquiryEmail(settings.email, name, email, details);
+  }
 
   const inputClasses =
     "w-full border border-neutral-200 bg-neutral-50 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F6BFF]/20";
@@ -91,18 +100,18 @@ export function LetsBuildTogether() {
                 <p className="text-sm text-neutral-500 mt-1 mb-5">
                   We&apos;ll review and get back to you.
                 </p>
-                <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
+                <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
                     <label className="text-sm font-medium mb-1.5 block">Your Name</label>
-                    <input type="text" placeholder="Your full name" value={name} onChange={(e) => setName(e.target.value)} className={inputClasses} />
+                    <input type="text" required placeholder="Your full name" value={name} onChange={(e) => setName(e.target.value)} className={inputClasses} />
                   </div>
                   <div>
                     <label className="text-sm font-medium mb-1.5 block">Email</label>
-                    <input type="email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} className={inputClasses} />
+                    <input type="email" required placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} className={inputClasses} />
                   </div>
                   <div>
                     <label className="text-sm font-medium mb-1.5 block">Equipment Requirement</label>
-                    <textarea placeholder="Tell us what you need..." value={details} onChange={(e) => setDetails(e.target.value)} rows={4} className={inputClasses} />
+                    <textarea required placeholder="Tell us what you need..." value={details} onChange={(e) => setDetails(e.target.value)} rows={4} className={inputClasses} />
                   </div>
                   <PillButton type="submit" variant="primary" className="w-full">Send Enquiry</PillButton>
                 </form>
@@ -130,11 +139,12 @@ export function LetsBuildTogether() {
               We&apos;ll schedule a call to discuss your needs and send a proposal.
             </p>
 
-            <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label className="text-sm font-medium mb-1.5 block">Your Name</label>
                 <input
                   type="text"
+                  required
                   placeholder="Your full name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -145,6 +155,7 @@ export function LetsBuildTogether() {
                 <label className="text-sm font-medium mb-1.5 block">Email</label>
                 <input
                   type="email"
+                  required
                   placeholder="you@company.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -154,6 +165,7 @@ export function LetsBuildTogether() {
               <div>
                 <label className="text-sm font-medium mb-1.5 block">Equipment Requirement</label>
                 <textarea
+                  required
                   placeholder="Tell us the product, application, capacity, and quantity you need..."
                   value={details}
                   onChange={(e) => setDetails(e.target.value)}
