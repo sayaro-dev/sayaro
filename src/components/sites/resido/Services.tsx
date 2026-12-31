@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useSiteSettings } from "@/components/SiteSettingsProvider";
 import { PillButton } from "./PillButton";
-import { ImagePlaceholder } from "./ImagePlaceholder";
+import { PersonPhoto } from "./ContactPerson";
 
 interface Service {
   _id: string;
@@ -14,6 +15,7 @@ interface Service {
 
 interface ServicesProps {
   services: Service[];
+  quote?: string;
 }
 
 function Stars() {
@@ -28,7 +30,8 @@ function Stars() {
   );
 }
 
-export function Services({ services }: ServicesProps) {
+export function Services({ services, quote }: ServicesProps) {
+  const { personName, personRole } = useSiteSettings();
   const [activeIndex, setActiveIndex] = useState(0);
 
   if (services.length === 0) {
@@ -71,28 +74,28 @@ export function Services({ services }: ServicesProps) {
               </div>
             </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, x: -60 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] as const, delay: 0.15 }}
-            >
-              <div className="rounded-2xl bg-white p-8">
-                <Stars />
-                <p className="mt-4 text-sm font-medium leading-relaxed text-[#13171B]">
-                  Sayaro delivers reliable equipment on time. We&apos;ve equipped
-                  our entire lab through them — quality and support have been
-                  consistently excellent.
-                </p>
-                <div className="mt-6 flex items-center gap-3">
-                  <div className="size-10 rounded-full bg-neutral-200 shrink-0" />
-                  <div>
-                    <p className="text-sm font-medium">Yagesh</p>
-                    <p className="text-xs text-neutral-500">Director</p>
+            {quote && (
+              <motion.div
+                initial={{ opacity: 0, x: -60 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] as const, delay: 0.15 }}
+              >
+                <div className="rounded-2xl bg-white p-6 lg:p-8">
+                  <Stars />
+                  <p className="mt-4 text-sm font-medium leading-relaxed text-foreground">
+                    {quote}
+                  </p>
+                  <div className="mt-6 flex items-center gap-3">
+                    <PersonPhoto className="size-10" />
+                    <div>
+                      <p className="text-sm font-medium">{personName}</p>
+                      <p className="text-xs text-neutral-500">{personRole}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </motion.div>
+              </motion.div>
+            )}
           </div>
 
           {/* Right — accordion */}
