@@ -3,20 +3,20 @@ import { Footer } from "@/components/sites/resido/Footer";
 import { LenisWrapper } from "@/components/sites/resido/LenisWrapper";
 import { PillButton } from "@/components/sites/resido/PillButton";
 import { LetsBuildTogether } from "@/components/sites/resido/LetsBuildTogether";
-import { CarouselStacked } from "@/components/ui/carousel-stacked";
+import { ProductBrowser, type BrowserProduct } from "@/components/sites/resido/ProductBrowser";
 import { client } from "@/lib/sanity";
-import { industriesQuery } from "@/lib/sanity-queries";
+import { productsQuery } from "@/lib/sanity-queries";
 
 export const revalidate = 60;
 
 export default async function WorksPage() {
-  const industries = await client.fetch(industriesQuery);
+  const products = await client.fetch<BrowserProduct[]>(productsQuery);
   return (
     <LenisWrapper>
       <Header />
 
       <main>
-        <section className="pt-32 pb-20 overflow-hidden">
+        <section className="pb-12 pt-14 lg:pb-20 lg:pt-32">
           <div className="mx-auto max-w-[1400px] px-6">
             {/* Header */}
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -34,10 +34,11 @@ export default async function WorksPage() {
                 Request a Quote
               </PillButton>
             </div>
-          </div>
 
-          {/* Stacked carousel - full width */}
-          <CarouselStacked industries={industries} className="mt-12" />
+            <div className="mt-8 lg:mt-14">
+              <ProductBrowser products={products} />
+            </div>
+          </div>
         </section>
 
         <LetsBuildTogether />
