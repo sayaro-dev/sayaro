@@ -35,25 +35,25 @@ export default async function IndustryPage({
       <Header />
       <main>
         <PageHero
-          label="Industry"
+          label="Product category"
           title={industry.sector}
           subtitle={industry.description}
         />
 
         {/* Products for this industry */}
-        <section className="py-20">
+        <section className="py-10 lg:py-20">
           <div className="mx-auto max-w-[1400px] px-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h2 className="font-heading text-[28px] font-medium tracking-tight lg:text-[36px]">
-                  Recommended Equipment
+                  Products
                 </h2>
                 <p className="mt-2 text-neutral-500">
-                  {relevantProducts.length} products suited for{" "}
-                  {industry.sector.toLowerCase()}
+                  {relevantProducts.length}{" "}
+                  {relevantProducts.length === 1 ? "product" : "products"} in this category
                 </p>
               </div>
-              <PillButton variant="primary" href="/contact">
+              <PillButton variant="primary" href="/contact" className="self-start sm:self-auto">
                 Request a Quote
               </PillButton>
             </div>
@@ -64,12 +64,12 @@ export default async function IndustryPage({
               ))}
             </div>
 
-            <div className="mt-16 text-center">
+            <div className="mt-10 text-center lg:mt-16">
               <Link
                 href="/works"
-                className="font-heading text-sm font-medium text-[#2F6BFF] hover:underline"
+                className="inline-block py-2 font-heading text-sm font-medium text-primary hover:underline"
               >
-                Back to all industries
+                Back to all categories
               </Link>
             </div>
           </div>
