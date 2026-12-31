@@ -98,6 +98,116 @@
   }
 }
 
+/* Markdown written in the Studio */
+@layer components {
+  .markdown {
+    @apply text-base leading-relaxed text-neutral-600 [overflow-wrap:anywhere];
+  }
+  .markdown > * + * {
+    @apply mt-4;
+  }
+  .markdown :is(h2, h3, h4) {
+    @apply font-heading font-medium leading-snug tracking-tight text-foreground;
+  }
+  .markdown > * + :is(h2, h3, h4) {
+    @apply mt-8;
+  }
+  .markdown h2 {
+    @apply text-2xl;
+  }
+  .markdown h3 {
+    @apply text-xl;
+  }
+  .markdown strong {
+    @apply font-semibold text-foreground;
+  }
+  .markdown a {
+    @apply text-primary underline underline-offset-4;
+  }
+  .markdown ul {
+    @apply list-disc space-y-2 pl-5;
+  }
+  .markdown ol {
+    @apply list-decimal space-y-2 pl-5;
+  }
+  .markdown blockquote {
+    @apply border-l-2 border-primary pl-4;
+  }
+  .markdown img {
+    @apply h-auto max-w-full rounded-xl;
+  }
+  .markdown table {
+    @apply block overflow-x-auto text-sm [overflow-wrap:normal];
+  }
+  .markdown :is(th, td) {
+    @apply border-b border-neutral-200 py-2.5 pr-6 text-left align-top;
+  }
+  .markdown th {
+    @apply font-medium text-foreground;
+  }
+}
+
+/* Logo intro: draws for 2s, holds, then fades into the page */
+.logo-intro {
+  display: none;
+}
+[data-intro="play"] .logo-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--primary);
+  color: #D9AE72;
+  pointer-events: none;
+  animation: intro-leave 0.6s 2.75s ease-in-out both;
+}
+.logo-intro svg {
+  width: min(300px, 62vw);
+  height: auto;
+  /* The logo goes first, so it never overlaps the page text */
+  animation:
+    intro-settle 3.3s cubic-bezier(0.16, 1, 0.3, 1) both,
+    intro-leave 0.35s 2.5s ease-in both;
+}
+.intro-line {
+  stroke-dasharray: 1 1;
+  /* Square ends close the corner where each line starts and finishes */
+  stroke-linecap: square;
+  animation: intro-draw 1.1s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.intro-bar {
+  transform-origin: 50px 50px;
+  animation: intro-bar 0.6s 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.intro-word {
+  animation: intro-wipe 0.9s 1.2s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.intro-tagline {
+  animation: intro-appear 0.6s 1.8s ease-out both;
+}
+@keyframes intro-draw {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  5% { opacity: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes intro-bar {
+  from { transform: scaleY(0); }
+}
+@keyframes intro-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes intro-appear {
+  from { opacity: 0; }
+}
+@keyframes intro-settle {
+  from { transform: scale(0.95); }
+}
+@keyframes intro-leave {
+  to { opacity: 0; visibility: hidden; }
+}
+
 /* Marquee */
 @keyframes marquee-scroll {
   from { transform: translateX(0); }
