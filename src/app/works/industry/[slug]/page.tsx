@@ -9,13 +9,14 @@ import { PillButton } from "@/components/sites/resido/PillButton";
 import { LetsBuildTogether } from "@/components/sites/resido/LetsBuildTogether";
 import { client } from "@/lib/sanity";
 import { industryQuery, productsByIndustryQuery } from "@/lib/sanity-queries";
+import type { Industry, Product } from "@/types/sanity";
 
 export const revalidate = 60;
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
-  const industries = await client.fetch(`*[_type == "industry"] { slug }`);
-  return industries.map((ind: any) => ({ slug: ind.slug.current }));
+  const industries = await client.fetch<Pick<Industry, "slug">[]>(`*[_type == "industry"] { slug }`);
+  return industries.map((ind) => ({ slug: ind.slug.current }));
 }
 
 export default async function IndustryPage({
@@ -24,10 +25,10 @@ export default async function IndustryPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const industry = await client.fetch(industryQuery, { slug });
+  const industry = await client.fetch<Industry | null>(industryQuery, { slug });
   if (!industry) notFound();
 
-  const relevantProducts = await client.fetch(productsByIndustryQuery, { slug });
+  const relevantProducts = await client.fetch<Product[]>(productsByIndustryQuery, { slug });
 
   return (
     <LenisWrapper>
