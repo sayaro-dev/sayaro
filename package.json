@@ -33,7 +33,8 @@
     "sanity": "node load-env.js",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "check": "npm run lint && npm run typecheck && npm run build",
+    "test": "node --test \"scripts/*.test.mjs\"",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build",
     "migrate:r2": "npx tsx scripts/migrate-images-to-r2.ts"
   },
   "dependencies": {
