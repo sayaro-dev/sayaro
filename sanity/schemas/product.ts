@@ -32,10 +32,11 @@ export const product = defineType({
     }),
     defineField({
       name: 'category',
-      title: 'Category (Industry)',
+      group: 'basics',
+      title: 'Product Category',
       type: 'reference',
       to: [{ type: 'industry' }],
-      description: 'Primary industry this product belongs to',
+      description: 'The category this product is listed under',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
@@ -129,7 +130,8 @@ export const product = defineType({
     }),
     defineField({
       name: 'industries',
-      title: 'Related Industries',
+      group: 'details',
+      title: 'Also Show In',
       type: 'array',
       of: [
         {
@@ -137,7 +139,7 @@ export const product = defineType({
           to: [{ type: 'industry' }],
         },
       ],
-      description: 'Industries this product serves',
+      description: 'Other categories that should list this product too',
     }),
   ],
   preview: {
