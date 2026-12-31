@@ -1,5 +1,4 @@
-"use client";
-
+import { CmsImage } from "@/components/CmsImage";
 import { LenisWrapper } from "@/components/sites/resido/LenisWrapper";
 import { Header } from "@/components/ui/header-2";
 import { Footer } from "@/components/sites/resido/Footer";
@@ -7,16 +6,27 @@ import { PageHero } from "@/components/sites/resido/PageHero";
 import { ScrollReveal } from "@/components/sites/resido/ScrollReveal";
 import { ImagePlaceholder } from "@/components/sites/resido/ImagePlaceholder";
 import { LetsBuildTogether } from "@/components/sites/resido/LetsBuildTogether";
+import { getAboutPage } from "@/lib/site-content";
 import { PillButton } from "@/components/sites/resido/PillButton";
 
-export default function AboutPage() {
+function AboutImage({ src, label, className, sizes = "(max-width: 1024px) 100vw, 50vw" }: { src?: string; label: string; className: string; sizes?: string }) {
+  return src ? (
+    <CmsImage src={src} alt="" width={1400} height={900} sizes={sizes} className={`${className} object-cover`} />
+  ) : (
+    <ImagePlaceholder label={label} className={className} />
+  );
+}
+
+export default async function AboutPage() {
+  const about = await getAboutPage();
+
   return (
     <LenisWrapper>
       <Header />
       <main>
         <PageHero
           label="About"
-          title="Every Laboratory Has a Purpose. We Help It Move Forward."
+          title={about.title}
         />
 
         {/* Belief + Image — asymmetric two-column */}
@@ -25,20 +35,16 @@ export default function AboutPage() {
             <ScrollReveal>
               <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
                 <div>
-                  <p className="font-heading text-[24px] font-medium leading-[1.4] tracking-tight text-[#13171B] lg:text-[36px]">
-                    At Sayaro Scientific Instruments, we believe laboratory
-                    equipment is more than machinery — it is a part of the
-                    process that turns knowledge into results.
+                  <p className="font-heading text-[24px] font-medium leading-[1.4] tracking-tight text-foreground lg:text-[36px]">
+                    {about.introHeading}
                   </p>
                   <p className="mt-8 max-w-lg text-[16px] leading-[1.8] text-neutral-500">
-                    We bring together scientific laboratory instruments,
-                    practical laboratory solutions, and a growing vision for
-                    instrument manufacturing to support the people who work
-                    behind science every day.
+                    {about.introText}
                   </p>
                 </div>
                 <div className="overflow-hidden rounded-2xl border border-neutral-100">
-                  <ImagePlaceholder
+                  <AboutImage
+                    src={about.introImageUrl}
                     label="Laboratory workspace"
                     className="aspect-[4/3] w-full"
                   />
@@ -53,30 +59,17 @@ export default function AboutPage() {
           <div className="mx-auto max-w-[1400px] px-6">
             <ScrollReveal>
               <div className="grid gap-5 md:grid-cols-3">
-                {[
-                  {
-                    line: "Behind every experiment is a question.",
-                    body: "From educational laboratories taking their first steps to research facilities pushing boundaries.",
-                  },
-                  {
-                    line: "Behind every test is a decision.",
-                    body: "From water analysis to pharmaceutical research, every laboratory has its own purpose and challenges.",
-                  },
-                  {
-                    line: "Behind every discovery is a laboratory.",
-                    body: "Our approach begins with understanding what your laboratory needs — not simply what we can offer.",
-                  },
-                ].map((card) => (
+                {about.cards.map((card) => (
                   <div
-                    key={card.line}
-                    className="rounded-2xl border border-neutral-100 bg-white p-8"
+                    key={card.title}
+                    className="rounded-2xl border border-neutral-100 bg-white p-6 lg:p-8"
                   >
-                    <div className="mb-6 h-[3px] w-10 rounded-full bg-[#2F6BFF]" />
-                    <p className="font-heading text-[18px] font-medium leading-snug tracking-tight text-[#13171B] lg:text-[20px]">
-                      {card.line}
+                    <div className="mb-6 h-[3px] w-10 rounded-full bg-brass" />
+                    <p className="font-heading text-[18px] font-medium leading-snug tracking-tight text-foreground lg:text-[20px]">
+                      {card.title}
                     </p>
                     <p className="mt-4 text-[15px] leading-[1.7] text-neutral-500">
-                      {card.body}
+                      {card.text}
                     </p>
                   </div>
                 ))}
@@ -90,15 +83,15 @@ export default function AboutPage() {
           <div className="mx-auto max-w-[1400px] px-6">
             <ScrollReveal>
               <div className="relative overflow-hidden rounded-2xl border border-neutral-100">
-                <ImagePlaceholder
+                <AboutImage
+                  src={about.rangeImageUrl}
+                  sizes="(max-width: 1400px) 100vw, 1400px"
                   label="Sayaro manufacturing facility"
                   className="aspect-[21/9] w-full"
                 />
-                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-white/95 to-transparent p-8 pt-20 lg:p-12 lg:pt-28">
-                  <p className="max-w-2xl font-heading text-[20px] font-medium leading-snug tracking-tight text-[#13171B] lg:text-[28px]">
-                    With our expanding range of laboratory instruments, heating
-                    equipment, furnaces, and scientific accessories, we make
-                    laboratory sourcing more convenient and purposeful.
+                <div className="bg-white p-6 lg:absolute lg:inset-x-0 lg:bottom-0 lg:bg-transparent lg:bg-gradient-to-t lg:from-white/95 lg:to-transparent lg:p-12 lg:pt-28">
+                  <p className="max-w-2xl font-heading text-[20px] font-medium leading-snug tracking-tight text-foreground lg:text-[28px]">
+                    {about.rangeText}
                   </p>
                 </div>
               </div>
@@ -112,20 +105,18 @@ export default function AboutPage() {
             <ScrollReveal>
               <div className="grid gap-5 lg:grid-cols-2">
                 <div className="overflow-hidden rounded-2xl border border-neutral-100">
-                  <ImagePlaceholder
+                  <AboutImage
+                    src={about.approachImageUrl}
                     label="Quality testing process"
                     className="aspect-[4/3] w-full"
                   />
                 </div>
-                <div className="flex flex-col justify-center rounded-2xl border border-neutral-100 bg-white p-8 lg:p-12">
-                  <p className="font-heading text-[22px] font-medium leading-snug tracking-tight text-[#13171B] lg:text-[28px]">
-                    From industrial facilities performing critical quality checks
-                    to educational labs taking their first steps in
-                    experimentation — we understand.
+                <div className="flex flex-col justify-center rounded-2xl border border-neutral-100 bg-white p-6 lg:p-12">
+                  <p className="font-heading text-[22px] font-medium leading-snug tracking-tight text-foreground lg:text-[28px]">
+                    {about.approachHeading}
                   </p>
                   <p className="mt-6 max-w-md text-[15px] leading-[1.8] text-neutral-500">
-                    That is why our approach begins with understanding what your
-                    laboratory needs — not simply what equipment we can offer.
+                    {about.approachText}
                   </p>
                   <div className="mt-8">
                     <PillButton href="/contact" variant="primary">
@@ -143,12 +134,10 @@ export default function AboutPage() {
           <div className="mx-auto max-w-[1400px] px-6">
             <ScrollReveal>
               <div className="flex gap-6 lg:gap-10">
-                <div className="hidden w-[3px] shrink-0 rounded-full bg-[#2F6BFF] lg:block" />
+                <div className="hidden w-[3px] shrink-0 rounded-full bg-brass lg:block" />
                 <div className="max-w-4xl">
-                  <p className="font-heading text-[24px] font-medium leading-[1.35] tracking-tight text-[#13171B] lg:text-[40px]">
-                    Our journey is built around one ambition: to become a name
-                    laboratories remember not just for the instruments they
-                    purchase, but for the confidence they gain in choosing us.
+                  <p className="font-heading text-[24px] font-medium leading-[1.35] tracking-tight text-foreground lg:text-[40px]">
+                    {about.closingText}
                   </p>
                   <p className="mt-8 font-heading text-[16px] tracking-tight text-neutral-400 lg:text-[18px]">
                     Sayaro Scientific Instruments
