@@ -1,13 +1,16 @@
 import { LenisWrapper } from "@/components/sites/resido/LenisWrapper";
 import { Header } from "@/components/ui/header-2";
 import { Footer } from "@/components/sites/resido/Footer";
+import { getSiteSettings } from "@/lib/site-content";
 
-export default function PrivacyPolicyPage() {
+export default async function PrivacyPolicyPage() {
+  const { email } = await getSiteSettings();
+
   return (
     <LenisWrapper>
       <Header />
-      <main className="max-w-3xl mx-auto px-6 pt-28 pb-20">
-        <h1 className="font-heading text-[36px] lg:text-[48px] font-medium tracking-tight">
+      <main className="max-w-3xl mx-auto px-6 pb-12 pt-14 lg:pb-20 lg:pt-28">
+        <h1 className="font-heading text-[36px] leading-tight lg:text-[48px] font-medium tracking-tight">
           Privacy Policy
         </h1>
         <p className="text-sm text-neutral-400 mt-2">
@@ -55,7 +58,7 @@ export default function PrivacyPolicyPage() {
           </h2>
           <p className="text-neutral-600 leading-relaxed mb-4">
             You have the right to access, correct, or delete your personal
-            information. Contact us at thermalscientific2021@gmail.com to
+            information. Contact us at {email} to
             exercise these rights.
           </p>
 
@@ -64,7 +67,7 @@ export default function PrivacyPolicyPage() {
           </h2>
           <p className="text-neutral-600 leading-relaxed mb-4">
             If you have questions about this privacy policy, please contact us
-            at thermalscientific2021@gmail.com or visit our contact page.
+            at {email} or visit our contact page.
           </p>
         </article>
       </main>
