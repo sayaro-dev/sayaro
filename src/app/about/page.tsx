@@ -30,7 +30,7 @@ export default async function AboutPage() {
         />
 
         {/* Belief + Image — asymmetric two-column */}
-        <section className="py-20 lg:py-28">
+        <section className="py-10 lg:py-28">
           <div className="mx-auto max-w-[1400px] px-6">
             <ScrollReveal>
               <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
@@ -55,7 +55,7 @@ export default async function AboutPage() {
         </section>
 
         {/* Three insight cards */}
-        <section className="pb-20 lg:pb-28">
+        <section className="pb-10 lg:pb-28">
           <div className="mx-auto max-w-[1400px] px-6">
             <ScrollReveal>
               <div className="grid gap-5 md:grid-cols-3">
@@ -79,7 +79,7 @@ export default async function AboutPage() {
         </section>
 
         {/* Full-width image card with overlay text */}
-        <section className="pb-20 lg:pb-28">
+        <section className="pb-10 lg:pb-28">
           <div className="mx-auto max-w-[1400px] px-6">
             <ScrollReveal>
               <div className="relative overflow-hidden rounded-2xl border border-neutral-100">
@@ -87,7 +87,7 @@ export default async function AboutPage() {
                   src={about.rangeImageUrl}
                   sizes="(max-width: 1400px) 100vw, 1400px"
                   label="Sayaro manufacturing facility"
-                  className="aspect-[21/9] w-full"
+                  className="aspect-[16/9] w-full lg:aspect-[21/9]"
                 />
                 <div className="bg-white p-6 lg:absolute lg:inset-x-0 lg:bottom-0 lg:bg-transparent lg:bg-gradient-to-t lg:from-white/95 lg:to-transparent lg:p-12 lg:pt-28">
                   <p className="max-w-2xl font-heading text-[20px] font-medium leading-snug tracking-tight text-foreground lg:text-[28px]">
@@ -100,7 +100,7 @@ export default async function AboutPage() {
         </section>
 
         {/* Two-column: image + text card */}
-        <section className="pb-20 lg:pb-28">
+        <section className="pb-10 lg:pb-28">
           <div className="mx-auto max-w-[1400px] px-6">
             <ScrollReveal>
               <div className="grid gap-5 lg:grid-cols-2">
@@ -130,7 +130,7 @@ export default async function AboutPage() {
         </section>
 
         {/* Ambition pull-quote */}
-        <section className="py-20 lg:py-28">
+        <section className="py-10 lg:py-28">
           <div className="mx-auto max-w-[1400px] px-6">
             <ScrollReveal>
               <div className="flex gap-6 lg:gap-10">
