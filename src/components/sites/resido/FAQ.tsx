@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { PersonGreeting, PersonPhoto } from "./ContactPerson";
 import { PillButton } from "./PillButton";
 
 interface FAQ {
@@ -62,9 +63,9 @@ export function FAQ({ faqs = [] }: FAQProps) {
           </p>
 
           <div className="mt-4 rounded-2xl bg-white p-6">
-            <div className="size-14 rounded-full bg-neutral-200" />
+            <PersonPhoto className="size-14" />
             <p className="mt-4 font-heading text-sm font-medium">
-              Hi, I&apos;m Yagesh, Director of Sayaro.
+              <PersonGreeting />
             </p>
             <p className="text-sm text-neutral-500">Reach out anytime.</p>
             <div className="mt-4">
