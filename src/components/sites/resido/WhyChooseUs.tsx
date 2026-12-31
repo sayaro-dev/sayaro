@@ -1,17 +1,18 @@
 "use client";
 
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import { CmsImage } from "@/components/CmsImage";
-import { motion, useScroll, useTransform } from "framer-motion";
+import * as m from "framer-motion/m";
+import { useScroll, useTransform } from "framer-motion";
 import type { HomePageContent } from "@/types/sanity";
 import { ImagePlaceholder } from "./ImagePlaceholder";
 
 function ScrollWord({ word, progress, range }: { word: string; progress: import("framer-motion").MotionValue<number>; range: [number, number] }) {
   const opacity = useTransform(progress, range, [0.15, 1]);
   return (
-    <motion.span style={{ opacity }} className="inline-block mr-[0.3em]">
+    <m.span style={{ opacity }} className="inline-block mr-[0.3em]">
       {word}
-    </motion.span>
+    </m.span>
   );
 }
 
@@ -62,90 +63,39 @@ const staggerItem = {
   },
 };
 
-const cardIcons = [
-  (
-      <svg key="target" width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-        {/* 3D target base — ellipse for depth */}
-        <ellipse cx="50" cy="78" rx="40" ry="10" stroke="currentColor" strokeWidth="2.5" />
-        {/* Outer ring */}
-        <circle cx="50" cy="62" r="38" stroke="currentColor" strokeWidth="3.5" />
-        {/* Middle ring */}
-        <circle cx="50" cy="62" r="26" stroke="currentColor" strokeWidth="3" />
-        {/* Inner ring */}
-        <circle cx="50" cy="62" r="14" stroke="currentColor" strokeWidth="2.5" />
-        {/* Bullseye */}
-        <circle cx="50" cy="62" r="5" fill="currentColor" />
-        {/* Arrow 1 — embedded in target */}
-        <line x1="50" y1="62" x2="92" y2="20" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-        <path d="M88 14 L98 16 L92 26" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-        <line x1="88" y1="14" x2="84" y2="10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        <line x1="88" y1="14" x2="92" y2="10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        {/* Arrow 2 */}
-        <line x1="56" y1="56" x2="96" y2="30" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-        <path d="M92 24 L102 28 L94 36" fill="currentColor" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-        <line x1="92" y1="24" x2="88" y2="20" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-        <line x1="92" y1="24" x2="96" y2="20" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-        {/* Arrow 3 */}
-        <line x1="60" y1="52" x2="100" y2="40" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        <path d="M96 34 L106 38 L98 46" fill="currentColor" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-        <line x1="96" y1="34" x2="92" y2="30" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-        <line x1="96" y1="34" x2="100" y2="30" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
-  ),
-  (
-      <svg key="puzzle" width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-        {/* Left puzzle piece — filled */}
-        <path
-          d="M16 42 h14 v-4 c0-8 14-8 14 0 v4 h14 v14 h-4 c-8 0-8 14 0 14 h4 v14 h-14 v4 c0 8-14 8-14 0 v-4 h-14 z"
-          fill="currentColor" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round"
-        />
-        {/* Right puzzle piece — outline only */}
-        <path
-          d="M58 42 h14 v-4 c0-8 14-8 14 0 v4 h14 v14 h-4 c-8 0-8 14 0 14 h4 v14 h-14 v4 c0 8-14 8-14 0 v-4 h-14 v-14 h4 c8 0 8-14 0-14 h-4 z"
-          stroke="currentColor" strokeWidth="3" strokeLinejoin="round"
-        />
-        {/* Spark lines — emphasis */}
-        <line x1="56" y1="32" x2="56" y2="18" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
-        <line x1="46" y1="34" x2="40" y2="22" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-        <line x1="66" y1="34" x2="72" y2="22" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-        {/* Small dots for extra flair */}
-        <circle cx="56" cy="14" r="2" fill="currentColor" />
-      </svg>
-  ),
-  (
-      <svg key="clipboard" width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-        {/* Clipboard board */}
-        <rect x="14" y="22" width="58" height="82" rx="6" stroke="currentColor" strokeWidth="3.5" />
-        {/* Clipboard clip */}
-        <rect x="28" y="14" width="30" height="16" rx="5" stroke="currentColor" strokeWidth="3" />
-        <circle cx="43" cy="22" r="3" fill="currentColor" />
-        {/* Text lines on clipboard */}
-        <line x1="28" y1="46" x2="58" y2="46" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-        <line x1="28" y1="56" x2="58" y2="56" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-        <line x1="28" y1="66" x2="50" y2="66" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-        <line x1="28" y1="76" x2="54" y2="76" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-        <line x1="28" y1="86" x2="44" y2="86" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-        {/* Hand */}
-        <path d="M78 52 C74 56 72 60 72 64 C72 68 74 74 76 80 C78 86 80 92 84 96 C88 100 94 100 98 96 C102 92 104 86 102 80 C100 74 96 68 94 64" stroke="currentColor" strokeWidth="3" strokeLinecap="round" fill="none" />
-        {/* Thumb */}
-        <path d="M78 52 C80 50 82 50 84 52" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-        {/* Fingers wrapping */}
-        <path d="M72 64 C70 66 70 70 72 72" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-        {/* Pen */}
-        <line x1="82" y1="48" x2="68" y2="88" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-        {/* Pen tip */}
-        <path d="M68 88 L64 96 L72 92" fill="currentColor" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-        {/* Pen top */}
-        <circle cx="83" cy="46" r="2.5" fill="currentColor" />
-      </svg>
-  ),
+const cardArt = [
+  // Target with an arrow in the centre
+  <Fragment key="target">
+    <circle cx="70" cy="78" r="52" className="fill-neutral-100" />
+    <circle cx="70" cy="78" r="35" className="fill-white" />
+    <circle cx="70" cy="78" r="18" className="fill-neutral-100" />
+    <path d="M70 18v8M70 130v8M10 78h8M122 78h8" />
+    <circle cx="70" cy="78" r="5" className="fill-brass stroke-brass" />
+    <path d="M70 78l46-46" className="stroke-brass" />
+    <path d="M114 34V18l16-14 3 11 11 3-14 16z" className="fill-brass-light" />
+  </Fragment>,
+  // Two pieces made to fit each other
+  <Fragment key="puzzle">
+    <path d="M22 50a6 6 0 0 1 6-6h12a11 11 0 1 1 16 0h16v20a11 11 0 1 1 0 16v24H28a6 6 0 0 1-6-6z" className="fill-primary" />
+    <path d="M88 44h44a6 6 0 0 1 6 6v48a6 6 0 0 1-6 6h-11a11 11 0 1 1-16 0H88V80a11 11 0 1 0 0-16z" className="fill-neutral-100" />
+    <path d="M80 30V14M91 32l8-12M69 32l-8-12" className="stroke-brass" />
+  </Fragment>,
+  // Checklist with a shield
+  <Fragment key="checklist">
+    <rect x="28" y="20" width="78" height="108" rx="9" className="fill-white" />
+    <rect x="50" y="11" width="34" height="18" rx="6" className="fill-neutral-100" />
+    <path d="M64 50h28M64 70h28M64 90h12" />
+    <path d="M42 50l4 4 8-9M42 70l4 4 8-9M42 90l4 4 8-9" className="stroke-brass" />
+    <path d="M112 76l24 9v18c0 16-10 26-24 32-14-6-24-16-24-32V85z" className="fill-primary" />
+    <path d="M101 105l8 8 15-17" className="stroke-brass-light" />
+  </Fragment>,
 ];
 
 export function WhyChooseUs({ content }: { content: HomePageContent }) {
   return (
     <section id="why-sayaro" className="py-12 lg:py-20 scroll-mt-28">
       <div className="mx-auto max-w-[1400px] px-6">
-        <motion.div
+        <m.div
           className="flex flex-col-reverse gap-4 lg:flex-row lg:items-start lg:justify-between"
           initial={{ opacity: 0, y: 60 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -160,10 +110,10 @@ export function WhyChooseUs({ content }: { content: HomePageContent }) {
           <h2 className="shrink-0 font-heading text-[36px] leading-[1.1] lg:text-[60px] font-medium tracking-[-0.04em]">
             Why Sayaro
           </h2>
-        </motion.div>
+        </m.div>
 
         {/* Row 1 — 3 text cards with large illustration icons */}
-        <motion.div
+        <m.div
           className="mt-8 lg:mt-12 grid gap-6 lg:grid-cols-3"
           variants={staggerContainer}
           initial="hidden"
@@ -171,16 +121,18 @@ export function WhyChooseUs({ content }: { content: HomePageContent }) {
           viewport={{ once: true, margin: "-80px" }}
         >
           {content.whyCards.map((card, i) => (
-            <motion.div
+            <m.div
               key={card.title}
               variants={staggerItem}
               whileHover={{ y: -8, transition: { type: "spring", stiffness: 300, damping: 20 } }}
             >
               <div className="flex h-full flex-col rounded-2xl bg-white border border-neutral-100 p-6 lg:min-h-[360px] lg:p-8">
-                <div className="flex flex-1 items-center justify-center text-foreground">
-                  {cardIcons[i % cardIcons.length]}
+                <div className="flex flex-1 items-center justify-center">
+                  <svg aria-hidden viewBox="0 0 160 146" fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="h-32 w-auto stroke-primary lg:h-40">
+                    {cardArt[i % cardArt.length]}
+                  </svg>
                 </div>
-                <div className="mt-auto pt-6">
+                <div className="mt-auto pt-8">
                   <h4 className="font-heading text-[20px] font-medium tracking-tight">
                     {card.title}
                   </h4>
@@ -189,14 +141,14 @@ export function WhyChooseUs({ content }: { content: HomePageContent }) {
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           ))}
-        </motion.div>
+        </m.div>
 
         {/* Row 2 — 2 image cards with overlay text */}
         <div className="mt-6 grid gap-6 lg:grid-cols-[3fr_2fr]">
           {content.whyImageCards.map((card, i) => (
-            <motion.div
+            <m.div
               key={card.title}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -204,22 +156,22 @@ export function WhyChooseUs({ content }: { content: HomePageContent }) {
               transition={{ duration: 0.6, delay: 0.1 * (i + 1), ease: [0.16, 1, 0.3, 1] as const }}
               whileHover={{ y: -8, transition: { type: "spring", stiffness: 300, damping: 20 } }}
             >
-              <div className="relative overflow-hidden rounded-2xl lg:h-[380px] border border-neutral-100">
+              <div className="relative h-full overflow-hidden rounded-2xl border border-neutral-100 bg-white lg:h-[420px]">
                 {card.imageUrl ? (
-                  <CmsImage src={card.imageUrl} alt="" width={900} height={600} sizes="(max-width: 1024px) 100vw, 60vw" className="h-[180px] w-full object-cover lg:h-full" />
+                  <CmsImage src={card.imageUrl} alt="" width={900} height={600} sizes="(max-width: 1024px) 100vw, 60vw" className="h-[220px] w-full object-cover lg:h-full" />
                 ) : (
                   <ImagePlaceholder label={card.title} className="h-[180px] w-full lg:h-full" />
                 )}
-                <div className="p-6 lg:absolute lg:inset-x-0 lg:bottom-0 lg:z-10 lg:bg-linear-to-t lg:from-white lg:via-white/90 lg:to-transparent lg:p-8 lg:pt-16">
-                  <h4 className="font-heading text-[22px] font-medium tracking-tight text-foreground">
+                <div className="p-6 lg:absolute lg:inset-x-0 lg:bottom-0 lg:z-10 lg:bg-linear-to-t lg:from-primary lg:via-primary/80 lg:to-transparent lg:p-8 lg:pt-24">
+                  <h4 className="font-heading text-[22px] font-medium tracking-tight text-foreground lg:text-white">
                     {card.title}
                   </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-neutral-500 max-w-sm">
+                  <p className="mt-2 text-sm leading-relaxed text-neutral-500 max-w-md lg:text-white/85">
                     {card.text}
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>
