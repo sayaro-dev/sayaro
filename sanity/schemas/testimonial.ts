@@ -1,5 +1,5 @@
 import { defineType, defineField } from 'sanity'
-import { R2ImageInput } from '../components/R2ImageInput'
+import { imageField, portrait } from './fields'
 
 export const testimonial = defineType({
   name: 'testimonial',
@@ -24,12 +24,7 @@ export const testimonial = defineType({
       type: 'string',
       description: 'Company or organization name',
     }),
-    defineField({
-      name: 'imageUrl',
-      title: 'Customer Photo',
-      type: 'url',
-      components: { input: R2ImageInput },
-    }),
+    imageField('imageUrl', 'Customer Photo', portrait),
     defineField({
       name: 'quote',
       title: 'Testimonial Quote',
