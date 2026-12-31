@@ -8,13 +8,14 @@ import { LetsBuildTogether } from "@/components/sites/resido/LetsBuildTogether";
 import { PillButton } from "@/components/sites/resido/PillButton";
 import { client } from "@/lib/sanity";
 import { productQuery, productsByIndustryRefQuery } from "@/lib/sanity-queries";
+import type { Product } from "@/types/sanity";
 
 export const revalidate = 60;
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
-  const products = await client.fetch(`*[_type == "product"] { slug }`);
-  return products.map((product: any) => ({
+  const products = await client.fetch<Pick<Product, "slug">[]>(`*[_type == "product"] { slug }`);
+  return products.map((product) => ({
     slug: product.slug.current,
   }));
 }
@@ -49,19 +50,19 @@ export default async function WorkDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = await client.fetch(productQuery, { slug });
+  const product = await client.fetch<Product | null>(productQuery, { slug });
 
   if (!product) {
     notFound();
   }
 
-  const relatedProducts = await client.fetch(
+  const relatedProducts = await client.fetch<Product[]>(
     productsByIndustryRefQuery,
     { industryId: product.category?._id }
   );
 
   const fallbackRelated = relatedProducts
-    .filter((p: any) => p.slug.current !== slug)
+    .filter((p) => p.slug.current !== slug)
     .slice(0, 2);
 
   const quickFacts = [
