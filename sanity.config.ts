@@ -26,6 +26,9 @@ export default defineConfig({
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || 'production',
   basePath: '/studio',
 
+  // Cookie logins hide the session token, and /api/upload-r2 needs it to check who is uploading.
+  auth: { loginMethod: 'token' },
+
   plugins: [
     structureTool({
       structure: (S) =>
