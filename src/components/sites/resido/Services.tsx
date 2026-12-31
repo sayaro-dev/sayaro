@@ -114,12 +114,17 @@ export function Services({ services, quote }: ServicesProps) {
                   className={`border-b border-neutral-200 ${i === 0 ? "border-t" : ""}`}
                   onMouseEnter={() => setActiveIndex(i)}
                 >
-                  <div className="flex w-full items-center justify-between py-6 cursor-pointer">
+                  <button
+                    type="button"
+                    onClick={() => setActiveIndex(i)}
+                    aria-expanded={isActive}
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left lg:py-6"
+                  >
                     <h4 className="font-heading text-[22px] lg:text-[26px] font-medium tracking-tight">
                       {service.title}
                     </h4>
                     <div
-                      className="flex size-10 shrink-0 items-center justify-center rounded-full border border-neutral-200 transition-all hover:bg-[#13171B] hover:text-white"
+                      className="flex size-10 shrink-0 items-center justify-center rounded-full border border-neutral-200 transition-all hover:bg-foreground hover:text-white"
                       style={{
                         transform: isActive ? "rotate(45deg)" : "rotate(0deg)",
                         transition: "transform 300ms ease",
@@ -130,7 +135,7 @@ export function Services({ services, quote }: ServicesProps) {
                         <line x1="5" y1="12" x2="19" y2="12" />
                       </svg>
                     </div>
-                  </div>
+                  </button>
 
                   <AnimatePresence initial={false}>
                     {isActive && (
