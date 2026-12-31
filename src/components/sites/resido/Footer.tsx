@@ -1,13 +1,13 @@
 "use client";
 
-import { motion } from "framer-motion";
+import * as m from "framer-motion/m";
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { useSiteSettings } from "@/components/SiteSettingsProvider";
 
 const navLinks = [
   { label: "About", href: "/about" },
-  { label: "Products", href: "/works" },
+  { label: "Products", href: "/products" },
   { label: "Why Sayaro", href: "/#why-sayaro" },
   { label: "Contact", href: "/contact" },
 ];
@@ -17,7 +17,7 @@ export function Footer() {
 
   return (
     <footer className="mx-auto max-w-[1400px] px-6 py-8 lg:py-10">
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 60 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
@@ -64,11 +64,11 @@ export function Footer() {
             </div>
           )}
         </div>
-      </motion.div>
+      </m.div>
 
       <hr className="my-6 border-t border-neutral-200" />
 
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -92,7 +92,7 @@ export function Footer() {
             </Link>
           </div>
         </div>
-      </motion.div>
+      </m.div>
     </footer>
   );
 }

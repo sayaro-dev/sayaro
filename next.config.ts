@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  redirects: () => [
+    { source: "/works/industry/:slug", destination: "/products/category/:slug", permanent: true },
+    { source: "/works/:path*", destination: "/products/:path*", permanent: true },
+  ],
 };
 
 export default nextConfig;

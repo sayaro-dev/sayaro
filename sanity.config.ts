@@ -14,8 +14,8 @@ const isSingleton = (type: string) => singletons.some((s) => s.id === type)
 
 const sitePath = (doc: { _type: string; slug?: { current?: string } }) => {
   const slug = doc.slug?.current
-  if (doc._type === 'product') return slug && `/works/${slug}`
-  if (doc._type === 'industry') return slug && `/works/industry/${slug}`
+  if (doc._type === 'product') return slug && `/products/${slug}`
+  if (doc._type === 'industry') return slug && `/products/category/${slug}`
   return singletons.find((s) => s.id === doc._type)?.path ?? '/'
 }
 

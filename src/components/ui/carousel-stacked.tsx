@@ -203,7 +203,7 @@ function IndustryCard({ industry, index, total, progress, config, isDragging }: 
       )}
     >
       <Link
-        href={`/works/industry/${slug}`}
+        href={`/products/category/${slug}`}
         draggable={false}
         className="block w-full h-full"
         onClick={(e) => { if (isDragging.current) e.preventDefault(); }}

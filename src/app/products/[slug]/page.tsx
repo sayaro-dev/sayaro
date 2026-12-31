@@ -6,6 +6,7 @@ import { Footer } from "@/components/sites/resido/Footer";
 import { LenisWrapper } from "@/components/sites/resido/LenisWrapper";
 import { LetsBuildTogether } from "@/components/sites/resido/LetsBuildTogether";
 import { PillButton } from "@/components/sites/resido/PillButton";
+import { ProductCard } from "@/components/sites/resido/ProductCard";
 import { Markdown } from "@/components/Markdown";
 import { client } from "@/lib/sanity";
 import { productQuery, productsByIndustryRefQuery } from "@/lib/sanity-queries";
@@ -45,7 +46,7 @@ function DotIcon() {
   return <span className="mt-2 block size-1.5 shrink-0 rounded-full bg-neutral-400" />;
 }
 
-export default async function WorkDetailPage({
+export default async function ProductPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -64,7 +65,7 @@ export default async function WorkDetailPage({
 
   const fallbackRelated = relatedProducts
     .filter((p) => p.slug.current !== slug)
-    .slice(0, 2);
+    .slice(0, 4);
 
   const applications = product.applications || [];
   const specifications = product.specifications || [];
@@ -76,23 +77,23 @@ export default async function WorkDetailPage({
 
       <main>
         {/* Hero */}
-        <section className="bg-background pb-4 pt-10 lg:pb-8 lg:pt-32">
+        <section className="bg-background pb-2 pt-6 lg:pt-8">
           <div className="mx-auto max-w-[1400px] px-6">
             <Link
-              href="/works"
+              href="/products"
               className="inline-flex items-center gap-1.5 py-2 font-heading text-xs uppercase tracking-wider text-neutral-400 hover:text-neutral-600 transition-colors"
             >
               <span>&larr;</span> All Products
             </Link>
 
-            <h1 className="mt-6 font-heading text-[36px] font-medium leading-[1.1] tracking-[-0.04em] lg:text-[60px]">
+            <h1 className="mt-2 font-heading text-[36px] font-medium leading-[1.1] tracking-[-0.04em] lg:text-[48px]">
               {product.title}
             </h1>
             <p className="mt-3 max-w-2xl text-lg leading-relaxed text-neutral-500">
               {product.overview}
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-4 flex flex-wrap items-center gap-3">
               <span className="rounded-full bg-primary px-4 py-1.5 font-heading text-sm text-white">
                 {product.category?.sector}
               </span>
@@ -105,7 +106,7 @@ export default async function WorkDetailPage({
           </div>
         </section>
 
-        <section className="pb-12 pt-4 lg:pb-20 lg:pt-8">
+        <section className="pb-12 pt-4 lg:pb-20 lg:pt-6">
           <div className="mx-auto max-w-[1400px] px-6">
             <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-8">
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-neutral-100 bg-white">
@@ -114,6 +115,8 @@ export default async function WorkDetailPage({
                     src={product.imageUrl}
                     alt={product.title}
                     fill
+                    loading="eager"
+                    fetchPriority="high"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-contain p-4"
                   />
@@ -203,35 +206,9 @@ export default async function WorkDetailPage({
                 <h2 className="font-heading text-2xl font-medium tracking-tight">
                   Related Products
                 </h2>
-                <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
+                <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:mt-8 lg:grid-cols-4">
                   {fallbackRelated.map((related) => (
-                    <Link
-                      key={related._id}
-                      href={`/works/${related.slug.current}`}
-                      className="group"
-                    >
-                      <div className="relative aspect-[5/3] overflow-hidden rounded-2xl border border-neutral-100">
-                        {related.imageUrl ? (
-                          <CmsImage
-                            src={related.imageUrl}
-                            alt={related.title}
-                            fill
-                            sizes="(max-width: 768px) 100vw, 50vw"
-                            className="object-cover"
-                          />
-                        ) : (
-                          <div className="flex h-full w-full items-center justify-center bg-neutral-100 text-neutral-400">
-                            {related.title}
-                          </div>
-                        )}
-                      </div>
-                      <h4 className="mt-4 font-heading text-xl font-medium tracking-tight">
-                        {related.title}
-                      </h4>
-                      <p className="mt-1 font-heading text-sm text-neutral-500">
-                        {related.category?.sector}
-                      </p>
-                    </Link>
+                    <ProductCard key={related._id} product={related} />
                   ))}
                 </div>
               </div>

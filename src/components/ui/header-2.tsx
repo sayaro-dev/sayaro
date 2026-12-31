@@ -11,7 +11,7 @@ import { useScroll } from "@/components/ui/use-scroll";
 
 const links = [
   { label: "About", href: "/about" },
-  { label: "Products", href: "/works" },
+  { label: "Products", href: "/products" },
   { label: "Why Sayaro", href: "/#why-sayaro" },
   { label: "Contact", href: "/contact" },
 ];

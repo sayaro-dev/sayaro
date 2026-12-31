@@ -6,7 +6,7 @@ import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-
 import { cn } from "@/lib/utils";
 
 const navLinks = [
-  { label: "Products", href: "/works" },
+  { label: "Products", href: "/products" },
   { label: "About", href: "/about" },
   { label: "Why Sayaro", href: "/#why-sayaro" },
   { label: "Contact", href: "/contact" },
@@ -14,7 +14,7 @@ const navLinks = [
 
 const panelLinks = [
   { label: "Home", href: "/" },
-  { label: "Products", href: "/works" },
+  { label: "Products", href: "/products" },
   { label: "About", href: "/about" },
   { label: "Why Sayaro", href: "/#why-sayaro" },
   { label: "Contact", href: "/contact" },
