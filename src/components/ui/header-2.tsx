@@ -3,6 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { useSiteSettings } from "@/components/SiteSettingsProvider";
+import { Logo } from "@/components/Logo";
 import { cn } from "@/lib/utils";
 import { MenuToggleIcon } from "@/components/ui/menu-toggle-icon";
 import { useScroll } from "@/components/ui/use-scroll";
@@ -51,30 +53,13 @@ export function Header() {
           scrolled ? "h-[56px] px-4" : "h-[72px] px-6"
         )}
       >
-        <Link
-          href="/"
-          aria-label="SAYARO"
-          className="flex items-center gap-2.5 text-[#13171B]"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="-260 -260 520 520"
-            aria-hidden="true"
-            className="w-auto"
-            style={{
-              height: scrolled ? 32 : 40,
-              transition: "height 500ms ease-out",
-            }}
-          >
-            <path
-              fill="currentColor"
-              fillRule="evenodd"
-              d="M-5.66 -0.00 L-95.66 90.00 L0.00 185.66 L95.66 90.00 L5.66 -0.00 L95.66 -90.00 L0.00 -185.66 L-95.66 -90.00 Z M4.00 -9.66 L4.00 -170.34 L84.34 -90.00 Z M-84.34 -90.00 L-4.00 -170.34 L-4.00 -9.66 Z M84.34 90.00 L4.00 170.34 L4.00 9.66 Z M-84.34 90.00 L-4.00 9.66 L-4.00 170.34 Z M0.00 255.66 L255.66 0.00 L0.00 -255.66 L-255.66 0.00 Z M0.00 244.34 L-244.34 0.00 L0.00 -244.34 L244.34 0.00 Z"
-            />
-          </svg>
-          <span className="font-heading text-2xl font-semibold tracking-tight">
-            Sayaro
-          </span>
+        <Link href="/" aria-label="Sayaro home">
+          <Logo
+            className={cn(
+              "w-auto transition-[height] duration-500 ease-out",
+              scrolled ? "h-10" : "h-12"
+            )}
+          />
         </Link>
 
         <div className="hidden items-center gap-2 md:flex">
