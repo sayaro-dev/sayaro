@@ -59,6 +59,11 @@ const getCarouselConfig = (width: number): CarouselConfig => {
   };
 };
 
+function subscribeToResize(onResize: () => void) {
+  window.addEventListener("resize", onResize);
+  return () => window.removeEventListener("resize", onResize);
+}
+
 interface CarouselStackedProps {
   industries: Industry[];
   className?: string;
@@ -67,17 +72,14 @@ interface CarouselStackedProps {
 export function CarouselStacked({ industries, className }: CarouselStackedProps) {
   const scrollProgress = useMotionValue(0);
   const startProgress = React.useRef(0);
-  const [windowWidth, setWindowWidth] = React.useState(0);
+  const windowWidth = React.useSyncExternalStore(
+    subscribeToResize,
+    () => window.innerWidth,
+    () => 0,
+  );
   const isDragging = React.useRef(false);
 
   const total = industries.length;
-
-  React.useEffect(() => {
-    setWindowWidth(window.innerWidth);
-    const handleResize = () => setWindowWidth(window.innerWidth);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   const config = React.useMemo(
     () => getCarouselConfig(windowWidth),
