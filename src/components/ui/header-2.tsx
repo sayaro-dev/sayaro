@@ -35,7 +35,7 @@ export function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 mx-auto mt-4 w-full rounded-2xl border bg-[#FAFAFA] px-4 shadow-sm transition-all duration-500 ease-out",
+        "sticky top-2 z-50 mx-auto mt-4 w-[calc(100%-2rem)] rounded-2xl border bg-background px-2 md:px-4 lg:w-[calc(100%-3rem)] shadow-sm transition-all duration-500 ease-out",
         scrolled && !open
           ? "max-w-[1100px] border-neutral-200/60 bg-[#FAFAFA]/80 shadow-md backdrop-blur-lg md:top-4"
           : "max-w-[1400px] border-neutral-200"
@@ -44,7 +44,7 @@ export function Header() {
       <nav
         className={cn(
           "flex w-full items-center justify-between transition-all duration-500 ease-out",
-          scrolled ? "h-[56px] px-4" : "h-[72px] px-6"
+          scrolled ? "h-[56px] px-2 md:px-4" : "h-[72px] px-2 md:px-6"
         )}
       >
         <Link href="/" aria-label="Sayaro home">
@@ -72,7 +72,9 @@ export function Header() {
           size="icon"
           variant="outline"
           onClick={() => setOpen(!open)}
-          className="md:hidden"
+          className="size-11 md:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
         >
           <MenuToggleIcon open={open} className="size-5" duration={300} />
         </Button>
@@ -80,8 +82,7 @@ export function Header() {
 
       <div
         className={cn(
-          "fixed right-0 bottom-0 left-0 z-50 flex flex-col overflow-hidden border-y bg-white/95 backdrop-blur-lg md:hidden",
-          scrolled ? "top-[56px]" : "top-[72px]",
+          "absolute inset-x-0 top-full z-50 mt-2 max-h-[calc(100dvh-7.5rem)] overflow-y-auto rounded-2xl border border-neutral-200 bg-white shadow-lg md:hidden",
           open ? "block" : "hidden"
         )}
       >
@@ -89,7 +90,7 @@ export function Header() {
           data-slot={open ? "open" : "closed"}
           className={cn(
             "data-[slot=open]:animate-in data-[slot=open]:zoom-in-95 data-[slot=closed]:animate-out data-[slot=closed]:zoom-out-95 ease-out",
-            "flex h-full w-full flex-col justify-between gap-y-2 p-4"
+            "flex w-full flex-col gap-y-6 p-4"
           )}
         >
           <div className="grid gap-y-1">
@@ -114,7 +115,7 @@ export function Header() {
                 <input
                   type="email"
                   placeholder="you@company.com"
-                  className="w-[220px] rounded-full border border-neutral-200 px-5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black/10"
+                  className="w-full min-w-0 flex-1 rounded-full border border-neutral-200 px-5 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-black/10"
                 />
                 <button className="rounded-full bg-[#2F6BFF] px-5 py-2.5 font-heading text-sm font-medium text-white transition-opacity hover:opacity-80">
                   Subscribe
@@ -129,7 +130,7 @@ export function Header() {
               >
                 {email}
               </a>
-              <div className="flex items-center gap-4">
+              <div className="flex flex-wrap items-center gap-4">
                 {socialLinks.map((social) => (
                   <a
                     key={social.url}
