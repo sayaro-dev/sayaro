@@ -65,3 +65,50 @@ export interface Service {
   order: number
 }
 
+
+// Site settings (single document)
+export interface SiteSettings {
+  email: string
+  phone?: string
+  address?: string
+  hours?: string
+  socialLinks: Array<{ label: string; url: string }>
+  personName?: string
+  personRole?: string
+  personImageUrl?: string
+  enquiryTitle?: string
+}
+
+// Home page (single document)
+export interface HomePageContent {
+  heroTitle: string
+  heroText?: string
+  heroProducts: Array<{ name: string; examples?: string; imageUrl: string; height?: number }>
+  quote?: string
+  stats: Array<{ value: number; suffix?: string; label: string }>
+  statement?: string
+  statementText?: string
+  servicesQuote?: string
+  whyIntro?: string
+  whyCards: Array<{ title: string; text?: string }>
+  whyImageCards: Array<{ title: string; text?: string; imageUrl?: string }>
+  rating?: string
+  ratingText?: string
+  contactTitle?: string
+  contactText?: string
+}
+
+// About page (single document)
+export interface AboutPageContent {
+  title: string
+  introHeading?: string
+  introText?: string
+  introImageUrl?: string
+  cards: Array<{ title: string; text?: string }>
+  rangeText?: string
+  rangeImageUrl?: string
+  approachHeading?: string
+  approachText?: string
+  approachImageUrl?: string
+  closingText?: string
+}
