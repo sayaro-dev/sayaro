@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { useSiteSettings } from "@/components/SiteSettingsProvider";
+import { SocialLinks } from "@/components/SocialLinks";
 import { Logo } from "@/components/Logo";
 import { cn } from "@/lib/utils";
 import { MenuToggleIcon } from "@/components/ui/menu-toggle-icon";
@@ -17,7 +18,7 @@ const links = [
 ];
 
 export function Header() {
-  const { email, socialLinks } = useSiteSettings();
+  const { email } = useSiteSettings();
   const [open, setOpen] = React.useState(false);
   const scrolled = useScroll(10);
 
@@ -123,26 +124,14 @@ export function Header() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-6 text-sm">
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-sm">
               <a
                 href={`mailto:${email}`}
                 className="font-heading transition-opacity hover:opacity-60"
               >
                 {email}
               </a>
-              <div className="flex flex-wrap items-center gap-4">
-                {socialLinks.map((social) => (
-                  <a
-                    key={social.url}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-heading transition-opacity hover:opacity-60"
-                  >
-                    {social.label}
-                  </a>
-                ))}
-              </div>
+              <SocialLinks />
             </div>
           </div>
         </div>

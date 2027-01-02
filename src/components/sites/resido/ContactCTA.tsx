@@ -2,6 +2,7 @@
 
 import * as m from "framer-motion/m";
 import { useSiteSettings } from "@/components/SiteSettingsProvider";
+import { SocialLinks } from "@/components/SocialLinks";
 import { contactCards } from "@/lib/contact-cards";
 import type { HomePageContent } from "@/types/sanity";
 import { PillButton } from "@/components/sites/resido/PillButton";
@@ -66,6 +67,13 @@ export function ContactCTA({ content }: { content: HomePageContent }) {
                   )}
                 </div>
               ))}
+              {settings.socialLinks.length > 0 && (
+                <div>
+                  <h4 className="font-heading text-[20px] font-medium">Follow Us</h4>
+                  <div className="my-3 h-px bg-neutral-200 lg:my-5" />
+                  <SocialLinks />
+                </div>
+              )}
             </m.div>
           </div>
 

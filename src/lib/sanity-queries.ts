@@ -126,7 +126,7 @@ export const siteSettingsQuery = `*[_id == "siteSettings"][0] {
   phone,
   address,
   hours,
-  "socialLinks": coalesce(socialLinks[]{label, url}, []),
+  "socialLinks": coalesce(socialLinks[defined(label) && defined(url)]{label, url}, []),
   personName,
   personRole,
   personImageUrl,

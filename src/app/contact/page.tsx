@@ -1,4 +1,5 @@
-import { Globe, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { SocialLinks } from "@/components/SocialLinks";
 import { Header } from "@/components/ui/header-2";
 import { Footer } from "@/components/sites/resido/Footer";
 import { LenisWrapper } from "@/components/sites/resido/LenisWrapper";
@@ -12,7 +13,7 @@ import type { Industry } from "@/types/sanity";
 
 export const revalidate = 60;
 
-const icons: Record<string, typeof Globe> = { "Head Office": MapPin, Phone, Email: Mail };
+const icons: Record<string, typeof Mail> = { "Head Office": MapPin, Phone, Email: Mail };
 
 export default async function ContactPage() {
   const [faqs, categories, settings] = await Promise.all([
@@ -37,7 +38,7 @@ export default async function ContactPage() {
 
             <ul className="mt-8 divide-y divide-neutral-200 border-y border-neutral-200 lg:mt-12">
               {contactCards(settings).map((card) => {
-                const Icon = icons[card.title] ?? Globe;
+                const Icon = icons[card.title];
                 return (
                   <li key={card.title} className="flex gap-4 py-5">
                     <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-brass-light">
@@ -61,6 +62,7 @@ export default async function ContactPage() {
                 );
               })}
             </ul>
+            <SocialLinks className="mt-6" />
           </div>
 
           <div
