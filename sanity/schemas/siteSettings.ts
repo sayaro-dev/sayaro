@@ -1,5 +1,6 @@
 import { defineType, defineField } from 'sanity'
 import { defaultSiteSettings } from '../../src/lib/site-defaults'
+import { socialIcons } from '../../src/lib/social-icons'
 import { imageField, portrait, withKeys } from './fields'
 
 export const siteSettings = defineType({
@@ -15,13 +16,13 @@ export const siteSettings = defineType({
       name: 'socialLinks',
       title: 'Social Links',
       type: 'array',
-      description: 'Shown in the footer, mobile menu and contact sections. Drag to reorder.',
+      description: 'Shown as icons in the footer, mobile menu and contact sections. Leave a link empty to hide its icon. Drag to reorder.',
       of: [
         {
           type: 'object',
           fields: [
-            defineField({ name: 'label', title: 'Name', type: 'string', description: 'e.g. Instagram, LinkedIn', validation: (Rule) => Rule.required() }),
-            defineField({ name: 'url', title: 'Link', type: 'url', validation: (Rule) => Rule.required().uri({ scheme: ['https', 'http'] }) }),
+            defineField({ name: 'label', title: 'Platform', type: 'string', description: 'Picks the icon', options: { list: [...Object.keys(socialIcons), 'IndiaMART', 'Website'] }, validation: (Rule) => Rule.required() }),
+            defineField({ name: 'url', title: 'Link', type: 'url', description: 'Empty = not shown on the site', validation: (Rule) => Rule.uri({ scheme: ['https', 'http'] }) }),
           ],
           preview: { select: { title: 'label', subtitle: 'url' } },
         },
